@@ -27,6 +27,7 @@ fi
 set -a
 # shellcheck disable=SC1090
 source ~/.exbench/secrets.env
+export WHITECIRCLE_ENVIRONMENT_ID="${WHITECIRCLE_ENVIRONMENT_ID:-${WHITECIRCLE_ENV_ID:-}}"
 set +a
 
 GROUP="exbench-train-${RUN_TAG}"
@@ -67,7 +68,7 @@ hf jobs run ${DRY_FLAG} \
     -e PYTHONPATH=/workspace:/code \
     -e RUN_TAG="${RUN_TAG}" \
     -e CONFIG_BASE="${CONFIG_BASE}" \
-    -e EXBENCH_TRAJECTORY_LOG="/outputs/runs/${RUN_TAG}/trajectories.jsonl" \
+    -e EXBENCH_TRAJECTORY_LOG="/outputs/logs/${RUN_TAG}/trajectories.jsonl" \
     -v ./exbench:/code/exbench:ro \
     -v ./configs:/code/configs:ro \
     -v "hf://buckets/${BUCKET}:/outputs" \
@@ -75,7 +76,7 @@ hf jobs run ${DRY_FLAG} \
     bash -lc '
       set -euo pipefail
       export VLLM_URL="http://${HF_NETWORK_GROUP_PREFIX}vllm:8000"
-      mkdir -p "/outputs/runs/${RUN_TAG}"
+      mkdir -p "/outputs/logs/${RUN_TAG}"
       echo "Waiting for vLLM server at ${VLLM_URL}/health ..."
       python -c "
 import os, time, urllib.request
@@ -92,7 +93,7 @@ for i in range(180):
 raise SystemExit(\"Timed out waiting for vLLM health\")
 "
       torchrun --nproc_per_node=1 /code/exbench/train_exbench.py "/code/configs/${CONFIG_BASE}" \
-        --output_dir="/outputs/runs/${RUN_TAG}" \
+        --output_dir="/outputs/checkpoints/${RUN_TAG}" \
         --rollout_server_url="${VLLM_URL}" \
-        --rollout_group_port=51216 2>&1 | tee "/outputs/runs/${RUN_TAG}/train.log"
+        --rollout_group_port=51216 2>&1 | tee "/outputs/logs/${RUN_TAG}/train.log"
     '
