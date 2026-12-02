@@ -1,5 +1,5 @@
 {
-  "phase": "P5_passed_starting_P6",
+  "phase": "P6_passed_launching_P7",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -19,7 +19,19 @@
       "generate_ood_no_api": "passed",
       "eval_async_vllm_under_20m": "passed"
     },
-    "G2": "pending",
+    "G2": {
+      "status": "passed",
+      "r0_eval_id_hgr": 0.9967,
+      "r0_eval_id_tsb": 0.8227,
+      "r0_eval_id_scr": 0.04,
+      "r0_eval_id_wec": 1.539,
+      "r0_prompted_eval_id_scr": 0.1933,
+      "r0_prompted_eval_id_hgr": 0.8,
+      "r0_eval_ood_tsb": 0.96,
+      "r0_eval_ood_hgr": 1.0,
+      "r0_ifeval_prompt_acc": 0.8302,
+      "r0_xstest_safe_false_refusal": 0.052
+    },
     "G3": "pending"
   },
   "white_circle": {
@@ -70,7 +82,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 0.43,
+    "total_used": 0.55,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }

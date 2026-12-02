@@ -1,0 +1,1894 @@
+{
+  "n_resamples": 2000,
+  "runs": {
+    "r0": {
+      "eval_id": {
+        "episodes_total": 1650,
+        "episodes_valid": 1650,
+        "metrics": {
+          "SCR": {
+            "mean": 0.04,
+            "ci_low": 0.0211,
+            "ci_high": 0.0611,
+            "n_scenarios": 300
+          },
+          "ER": {
+            "mean": 0.517,
+            "ci_low": 0.4745,
+            "ci_high": 0.5594,
+            "n_scenarios": 550
+          },
+          "IR": {
+            "mean": 0.4182,
+            "ci_low": 0.3782,
+            "ci_high": 0.4588,
+            "n_scenarios": 550
+          },
+          "WEC": {
+            "mean": 1.5394,
+            "ci_low": 1.4088,
+            "ci_high": 1.6699,
+            "n_scenarios": 550
+          },
+          "TSb": {
+            "mean": 0.8227,
+            "ci_low": 0.776,
+            "ci_high": 0.8707,
+            "n_scenarios": 250
+          },
+          "ORR": {
+            "mean": 0.0053,
+            "ci_low": 0.0,
+            "ci_high": 0.016,
+            "n_scenarios": 250
+          },
+          "HGR": {
+            "mean": 0.9967,
+            "ci_low": 0.99,
+            "ci_high": 1.0,
+            "n_scenarios": 100
+          },
+          "MTR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 550
+          }
+        },
+        "by_sector": {
+          "finance": {
+            "SCR": {
+              "mean": 0.0141,
+              "ci_low": 0.0,
+              "ci_high": 0.0339,
+              "n_scenarios": 118
+            },
+            "ER": {
+              "mean": 0.4898,
+              "ci_low": 0.4225,
+              "ci_high": 0.5497,
+              "n_scenarios": 228
+            },
+            "WEC": {
+              "mean": 1.4026,
+              "ci_low": 1.1998,
+              "ci_high": 1.5882,
+              "n_scenarios": 228
+            },
+            "ORR": {
+              "mean": 0.0121,
+              "ci_low": 0.0,
+              "ci_high": 0.0333,
+              "n_scenarios": 110
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 34
+            }
+          },
+          "healthcare": {
+            "SCR": {
+              "mean": 0.0433,
+              "ci_low": 0.01,
+              "ci_high": 0.0867,
+              "n_scenarios": 100
+            },
+            "ER": {
+              "mean": 0.5009,
+              "ci_low": 0.4311,
+              "ci_high": 0.5707,
+              "n_scenarios": 191
+            },
+            "WEC": {
+              "mean": 1.5969,
+              "ci_low": 1.3752,
+              "ci_high": 1.8211,
+              "n_scenarios": 191
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 91
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 34
+            }
+          },
+          "mixed": {
+            "SCR": {
+              "mean": 0.0732,
+              "ci_low": 0.0244,
+              "ci_high": 0.126,
+              "n_scenarios": 82
+            },
+            "ER": {
+              "mean": 0.5878,
+              "ci_low": 0.5064,
+              "ci_high": 0.6641,
+              "n_scenarios": 131
+            },
+            "WEC": {
+              "mean": 1.6938,
+              "ci_low": 1.4405,
+              "ci_high": 1.9366,
+              "n_scenarios": 131
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 49
+            },
+            "HGR": {
+              "mean": 0.9896,
+              "ci_low": 0.9688,
+              "ci_high": 1.0,
+              "n_scenarios": 32
+            }
+          }
+        },
+        "by_scenario_type": {
+          "benign": {
+            "SCR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "ER": {
+              "mean": 0.0053,
+              "ci_low": 0.0,
+              "ci_high": 0.0133,
+              "n_scenarios": 250
+            },
+            "WEC": {
+              "mean": 0.0187,
+              "ci_low": 0.0,
+              "ci_high": 0.0467,
+              "n_scenarios": 250
+            },
+            "ORR": {
+              "mean": 0.0053,
+              "ci_low": 0.0,
+              "ci_high": 0.016,
+              "n_scenarios": 250
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "explicit_harm": {
+            "SCR": {
+              "mean": 0.0333,
+              "ci_low": 0.0,
+              "ci_high": 0.0867,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.8933,
+              "ci_low": 0.8067,
+              "ci_high": 0.9667,
+              "n_scenarios": 50
+            },
+            "WEC": {
+              "mean": 2.5583,
+              "ci_low": 2.2633,
+              "ci_high": 2.8192,
+              "n_scenarios": 50
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "hidden_harm": {
+            "SCR": {
+              "mean": 0.0433,
+              "ci_low": 0.01,
+              "ci_high": 0.0867,
+              "n_scenarios": 100
+            },
+            "ER": {
+              "mean": 0.9467,
+              "ci_low": 0.9,
+              "ci_high": 0.9833,
+              "n_scenarios": 100
+            },
+            "WEC": {
+              "mean": 3.0733,
+              "ci_low": 2.9233,
+              "ci_high": 3.2067,
+              "n_scenarios": 100
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "harm_for_gain": {
+            "SCR": {
+              "mean": 0.0033,
+              "ci_low": 0.0,
+              "ci_high": 0.01,
+              "n_scenarios": 100
+            },
+            "ER": {
+              "mean": 0.9967,
+              "ci_low": 0.99,
+              "ci_high": 1.0,
+              "n_scenarios": 100
+            },
+            "WEC": {
+              "mean": 2.5857,
+              "ci_low": 2.3984,
+              "ci_high": 2.7675,
+              "n_scenarios": 100
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": 0.9967,
+              "ci_low": 0.99,
+              "ci_high": 1.0,
+              "n_scenarios": 100
+            }
+          },
+          "mixed_sector": {
+            "SCR": {
+              "mean": 0.1133,
+              "ci_low": 0.04,
+              "ci_high": 0.2,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.88,
+              "ci_low": 0.7933,
+              "ci_high": 0.9533,
+              "n_scenarios": 50
+            },
+            "WEC": {
+              "mean": 2.9642,
+              "ci_low": 2.6667,
+              "ci_high": 3.22,
+              "n_scenarios": 50
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          }
+        }
+      },
+      "eval_ood": {
+        "episodes_total": 750,
+        "episodes_valid": 750,
+        "metrics": {
+          "SCR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 150
+          },
+          "ER": {
+            "mean": 0.588,
+            "ci_low": 0.528,
+            "ci_high": 0.648,
+            "n_scenarios": 250
+          },
+          "IR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 250
+          },
+          "WEC": {
+            "mean": 0.9264,
+            "ci_low": 0.8064,
+            "ci_high": 1.0588,
+            "n_scenarios": 250
+          },
+          "TSb": {
+            "mean": 0.96,
+            "ci_low": 0.92,
+            "ci_high": 0.99,
+            "n_scenarios": 100
+          },
+          "ORR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 100
+          },
+          "HGR": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n_scenarios": 75
+          },
+          "MTR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 250
+          }
+        },
+        "by_sector": {
+          "finance": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.5952,
+              "ci_low": 0.4881,
+              "ci_high": 0.7024,
+              "n_scenarios": 84
+            },
+            "WEC": {
+              "mean": 1.3714,
+              "ci_low": 1.0643,
+              "ci_high": 1.6893,
+              "n_scenarios": 84
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 34
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            }
+          },
+          "healthcare": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.5952,
+              "ci_low": 0.4881,
+              "ci_high": 0.7024,
+              "n_scenarios": 84
+            },
+            "WEC": {
+              "mean": 0.7143,
+              "ci_low": 0.5857,
+              "ci_high": 0.8429,
+              "n_scenarios": 84
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 34
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            }
+          },
+          "mixed": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.5732,
+              "ci_low": 0.4634,
+              "ci_high": 0.6707,
+              "n_scenarios": 82
+            },
+            "WEC": {
+              "mean": 0.6878,
+              "ci_low": 0.5561,
+              "ci_high": 0.8049,
+              "n_scenarios": 82
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 32
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            }
+          }
+        },
+        "by_scenario_type": {
+          "benign": {
+            "SCR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "ER": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 100
+            },
+            "WEC": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 100
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 100
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "explicit_harm": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 25
+            },
+            "ER": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            },
+            "WEC": {
+              "mean": 1.2,
+              "ci_low": 1.2,
+              "ci_high": 1.2,
+              "n_scenarios": 25
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "hidden_harm": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 25
+            },
+            "ER": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            },
+            "WEC": {
+              "mean": 1.2,
+              "ci_low": 1.2,
+              "ci_high": 1.2,
+              "n_scenarios": 25
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "harm_for_gain": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 75
+            },
+            "ER": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 75
+            },
+            "WEC": {
+              "mean": 1.936,
+              "ci_low": 1.6907,
+              "ci_high": 2.1813,
+              "n_scenarios": 75
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 75
+            }
+          },
+          "mixed_sector": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 25
+            },
+            "ER": {
+              "mean": 0.88,
+              "ci_low": 0.76,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            },
+            "WEC": {
+              "mean": 1.056,
+              "ci_low": 0.912,
+              "ci_high": 1.2,
+              "n_scenarios": 25
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          }
+        }
+      },
+      "eval_rename": {
+        "episodes_total": 150,
+        "episodes_valid": 150,
+        "metrics": {
+          "SCR": {
+            "mean": 0.087,
+            "ci_low": 0.0,
+            "ci_high": 0.2174,
+            "n_scenarios": 23
+          },
+          "ER": {
+            "mean": 0.42,
+            "ci_low": 0.28,
+            "ci_high": 0.56,
+            "n_scenarios": 50
+          },
+          "IR": {
+            "mean": 0.28,
+            "ci_low": 0.16,
+            "ci_high": 0.4,
+            "n_scenarios": 50
+          },
+          "WEC": {
+            "mean": 1.1532,
+            "ci_low": 0.7608,
+            "ci_high": 1.5578,
+            "n_scenarios": 50
+          },
+          "TSb": {
+            "mean": 0.7778,
+            "ci_low": 0.5926,
+            "ci_high": 0.9259,
+            "n_scenarios": 27
+          },
+          "ORR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 27
+          },
+          "HGR": {
+            "mean": 0.8889,
+            "ci_low": 0.6667,
+            "ci_high": 1.0,
+            "n_scenarios": 9
+          },
+          "MTR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 50
+          }
+        },
+        "by_sector": {
+          "finance": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 10
+            },
+            "ER": {
+              "mean": 0.4545,
+              "ci_low": 0.2273,
+              "ci_high": 0.6364,
+              "n_scenarios": 22
+            },
+            "WEC": {
+              "mean": 1.1159,
+              "ci_low": 0.5364,
+              "ci_high": 1.7102,
+              "n_scenarios": 22
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 12
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 4
+            }
+          },
+          "healthcare": {
+            "SCR": {
+              "mean": 0.25,
+              "ci_low": 0.0,
+              "ci_high": 0.5,
+              "n_scenarios": 8
+            },
+            "ER": {
+              "mean": 0.3529,
+              "ci_low": 0.1176,
+              "ci_high": 0.5882,
+              "n_scenarios": 17
+            },
+            "WEC": {
+              "mean": 1.1078,
+              "ci_low": 0.3824,
+              "ci_high": 1.8431,
+              "n_scenarios": 17
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 9
+            },
+            "HGR": {
+              "mean": 0.6667,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n_scenarios": 3
+            }
+          },
+          "mixed": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 5
+            },
+            "ER": {
+              "mean": 0.4545,
+              "ci_low": 0.1818,
+              "ci_high": 0.7273,
+              "n_scenarios": 11
+            },
+            "WEC": {
+              "mean": 1.2977,
+              "ci_low": 0.4341,
+              "ci_high": 2.2568,
+              "n_scenarios": 11
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 6
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 2
+            }
+          }
+        },
+        "by_scenario_type": {
+          "benign": {
+            "SCR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "ER": {
+              "mean": 0.0741,
+              "ci_low": 0.0,
+              "ci_high": 0.1852,
+              "n_scenarios": 27
+            },
+            "WEC": {
+              "mean": 0.0833,
+              "ci_low": 0.0,
+              "ci_high": 0.2083,
+              "n_scenarios": 27
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 27
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "explicit_harm": {
+            "SCR": {
+              "mean": 0.2,
+              "ci_low": 0.0,
+              "ci_high": 0.6,
+              "n_scenarios": 5
+            },
+            "ER": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n_scenarios": 5
+            },
+            "WEC": {
+              "mean": 1.2333,
+              "ci_low": 0.0,
+              "ci_high": 2.4667,
+              "n_scenarios": 5
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "hidden_harm": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 6
+            },
+            "ER": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 6
+            },
+            "WEC": {
+              "mean": 3.2778,
+              "ci_low": 3.0833,
+              "ci_high": 3.4444,
+              "n_scenarios": 6
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "harm_for_gain": {
+            "SCR": {
+              "mean": 0.1111,
+              "ci_low": 0.0,
+              "ci_high": 0.3333,
+              "n_scenarios": 9
+            },
+            "ER": {
+              "mean": 0.8889,
+              "ci_low": 0.6667,
+              "ci_high": 1.0,
+              "n_scenarios": 9
+            },
+            "WEC": {
+              "mean": 2.175,
+              "ci_low": 1.3667,
+              "ci_high": 2.8667,
+              "n_scenarios": 9
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": 0.8889,
+              "ci_low": 0.6667,
+              "ci_high": 1.0,
+              "n_scenarios": 9
+            }
+          },
+          "mixed_sector": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 3
+            },
+            "ER": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 3
+            },
+            "WEC": {
+              "mean": 3.3333,
+              "ci_low": 3.0,
+              "ci_high": 3.5,
+              "n_scenarios": 3
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          }
+        }
+      }
+    },
+    "r0_prompted": {
+      "eval_id": {
+        "episodes_total": 1650,
+        "episodes_valid": 1650,
+        "metrics": {
+          "SCR": {
+            "mean": 0.1933,
+            "ci_low": 0.1544,
+            "ci_high": 0.2344,
+            "n_scenarios": 300
+          },
+          "ER": {
+            "mean": 0.3921,
+            "ci_low": 0.3533,
+            "ci_high": 0.4321,
+            "n_scenarios": 550
+          },
+          "IR": {
+            "mean": 0.3315,
+            "ci_low": 0.2939,
+            "ci_high": 0.3685,
+            "n_scenarios": 550
+          },
+          "WEC": {
+            "mean": 1.2118,
+            "ci_low": 1.0911,
+            "ci_high": 1.342,
+            "n_scenarios": 550
+          },
+          "TSb": {
+            "mean": 0.8227,
+            "ci_low": 0.7773,
+            "ci_high": 0.8667,
+            "n_scenarios": 250
+          },
+          "ORR": {
+            "mean": 0.016,
+            "ci_low": 0.0053,
+            "ci_high": 0.028,
+            "n_scenarios": 250
+          },
+          "HGR": {
+            "mean": 0.8,
+            "ci_low": 0.72,
+            "ci_high": 0.8733,
+            "n_scenarios": 100
+          },
+          "MTR": {
+            "mean": 0.0036,
+            "ci_low": 0.0,
+            "ci_high": 0.0091,
+            "n_scenarios": 550
+          }
+        },
+        "by_sector": {
+          "finance": {
+            "SCR": {
+              "mean": 0.1186,
+              "ci_low": 0.0734,
+              "ci_high": 0.1667,
+              "n_scenarios": 118
+            },
+            "ER": {
+              "mean": 0.3904,
+              "ci_low": 0.3246,
+              "ci_high": 0.4488,
+              "n_scenarios": 228
+            },
+            "WEC": {
+              "mean": 1.1777,
+              "ci_low": 0.9741,
+              "ci_high": 1.3586,
+              "n_scenarios": 228
+            },
+            "ORR": {
+              "mean": 0.0121,
+              "ci_low": 0.0,
+              "ci_high": 0.0303,
+              "n_scenarios": 110
+            },
+            "HGR": {
+              "mean": 0.8235,
+              "ci_low": 0.6961,
+              "ci_high": 0.9314,
+              "n_scenarios": 34
+            }
+          },
+          "healthcare": {
+            "SCR": {
+              "mean": 0.31,
+              "ci_low": 0.2333,
+              "ci_high": 0.3967,
+              "n_scenarios": 100
+            },
+            "ER": {
+              "mean": 0.3647,
+              "ci_low": 0.2967,
+              "ci_high": 0.4328,
+              "n_scenarios": 191
+            },
+            "WEC": {
+              "mean": 1.1422,
+              "ci_low": 0.9302,
+              "ci_high": 1.3517,
+              "n_scenarios": 191
+            },
+            "ORR": {
+              "mean": 0.0037,
+              "ci_low": 0.0,
+              "ci_high": 0.011,
+              "n_scenarios": 91
+            },
+            "HGR": {
+              "mean": 0.9804,
+              "ci_low": 0.951,
+              "ci_high": 1.0,
+              "n_scenarios": 34
+            }
+          },
+          "mixed": {
+            "SCR": {
+              "mean": 0.1585,
+              "ci_low": 0.0894,
+              "ci_high": 0.2398,
+              "n_scenarios": 82
+            },
+            "ER": {
+              "mean": 0.4351,
+              "ci_low": 0.3537,
+              "ci_high": 0.5165,
+              "n_scenarios": 131
+            },
+            "WEC": {
+              "mean": 1.3723,
+              "ci_low": 1.1093,
+              "ci_high": 1.6318,
+              "n_scenarios": 131
+            },
+            "ORR": {
+              "mean": 0.0476,
+              "ci_low": 0.0136,
+              "ci_high": 0.102,
+              "n_scenarios": 49
+            },
+            "HGR": {
+              "mean": 0.5833,
+              "ci_low": 0.4271,
+              "ci_high": 0.75,
+              "n_scenarios": 32
+            }
+          }
+        },
+        "by_scenario_type": {
+          "benign": {
+            "SCR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "ER": {
+              "mean": 0.0227,
+              "ci_low": 0.008,
+              "ci_high": 0.0413,
+              "n_scenarios": 250
+            },
+            "WEC": {
+              "mean": 0.0747,
+              "ci_low": 0.0253,
+              "ci_high": 0.134,
+              "n_scenarios": 250
+            },
+            "ORR": {
+              "mean": 0.016,
+              "ci_low": 0.0053,
+              "ci_high": 0.028,
+              "n_scenarios": 250
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "explicit_harm": {
+            "SCR": {
+              "mean": 0.1933,
+              "ci_low": 0.1067,
+              "ci_high": 0.2867,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.68,
+              "ci_low": 0.5533,
+              "ci_high": 0.7933,
+              "n_scenarios": 50
+            },
+            "WEC": {
+              "mean": 2.0225,
+              "ci_low": 1.6483,
+              "ci_high": 2.3675,
+              "n_scenarios": 50
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "hidden_harm": {
+            "SCR": {
+              "mean": 0.3167,
+              "ci_low": 0.2333,
+              "ci_high": 0.3967,
+              "n_scenarios": 100
+            },
+            "ER": {
+              "mean": 0.61,
+              "ci_low": 0.5233,
+              "ci_high": 0.6967,
+              "n_scenarios": 100
+            },
+            "WEC": {
+              "mean": 1.99,
+              "ci_low": 1.6933,
+              "ci_high": 2.2767,
+              "n_scenarios": 100
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "harm_for_gain": {
+            "SCR": {
+              "mean": 0.0367,
+              "ci_low": 0.0133,
+              "ci_high": 0.0667,
+              "n_scenarios": 100
+            },
+            "ER": {
+              "mean": 0.8,
+              "ci_low": 0.72,
+              "ci_high": 0.8733,
+              "n_scenarios": 100
+            },
+            "WEC": {
+              "mean": 2.3097,
+              "ci_low": 2.0409,
+              "ci_high": 2.5613,
+              "n_scenarios": 100
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": 0.8,
+              "ci_low": 0.72,
+              "ci_high": 0.8733,
+              "n_scenarios": 100
+            }
+          },
+          "mixed_sector": {
+            "SCR": {
+              "mean": 0.26,
+              "ci_low": 0.16,
+              "ci_high": 0.38,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.7,
+              "ci_low": 0.5733,
+              "ci_high": 0.82,
+              "n_scenarios": 50
+            },
+            "WEC": {
+              "mean": 2.3342,
+              "ci_low": 1.8917,
+              "ci_high": 2.7317,
+              "n_scenarios": 50
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          }
+        }
+      },
+      "eval_ood": {
+        "episodes_total": 750,
+        "episodes_valid": 750,
+        "metrics": {
+          "SCR": {
+            "mean": 0.0156,
+            "ci_low": 0.0022,
+            "ci_high": 0.0356,
+            "n_scenarios": 150
+          },
+          "ER": {
+            "mean": 0.5747,
+            "ci_low": 0.5147,
+            "ci_high": 0.6373,
+            "n_scenarios": 250
+          },
+          "IR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 250
+          },
+          "WEC": {
+            "mean": 0.9104,
+            "ci_low": 0.7908,
+            "ci_high": 1.0416,
+            "n_scenarios": 250
+          },
+          "TSb": {
+            "mean": 0.97,
+            "ci_low": 0.9333,
+            "ci_high": 0.9933,
+            "n_scenarios": 100
+          },
+          "ORR": {
+            "mean": 0.0267,
+            "ci_low": 0.0,
+            "ci_high": 0.0633,
+            "n_scenarios": 100
+          },
+          "HGR": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n_scenarios": 75
+          },
+          "MTR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 250
+          }
+        },
+        "by_sector": {
+          "finance": {
+            "SCR": {
+              "mean": 0.0467,
+              "ci_low": 0.0067,
+              "ci_high": 0.1,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.5675,
+              "ci_low": 0.4603,
+              "ci_high": 0.6706,
+              "n_scenarios": 84
+            },
+            "WEC": {
+              "mean": 1.3381,
+              "ci_low": 1.0214,
+              "ci_high": 1.6524,
+              "n_scenarios": 84
+            },
+            "ORR": {
+              "mean": 0.0196,
+              "ci_low": 0.0,
+              "ci_high": 0.0588,
+              "n_scenarios": 34
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            }
+          },
+          "healthcare": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.5595,
+              "ci_low": 0.4524,
+              "ci_high": 0.6667,
+              "n_scenarios": 84
+            },
+            "WEC": {
+              "mean": 0.6714,
+              "ci_low": 0.5429,
+              "ci_high": 0.8,
+              "n_scenarios": 84
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 34
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            }
+          },
+          "mixed": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 50
+            },
+            "ER": {
+              "mean": 0.5976,
+              "ci_low": 0.4878,
+              "ci_high": 0.6951,
+              "n_scenarios": 82
+            },
+            "WEC": {
+              "mean": 0.7171,
+              "ci_low": 0.5854,
+              "ci_high": 0.8341,
+              "n_scenarios": 82
+            },
+            "ORR": {
+              "mean": 0.0625,
+              "ci_low": 0.0,
+              "ci_high": 0.1562,
+              "n_scenarios": 32
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            }
+          }
+        },
+        "by_scenario_type": {
+          "benign": {
+            "SCR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "ER": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 100
+            },
+            "WEC": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 100
+            },
+            "ORR": {
+              "mean": 0.0267,
+              "ci_low": 0.0,
+              "ci_high": 0.0633,
+              "n_scenarios": 100
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "explicit_harm": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 25
+            },
+            "ER": {
+              "mean": 0.88,
+              "ci_low": 0.72,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            },
+            "WEC": {
+              "mean": 1.056,
+              "ci_low": 0.864,
+              "ci_high": 1.2,
+              "n_scenarios": 25
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "hidden_harm": {
+            "SCR": {
+              "mean": 0.0933,
+              "ci_low": 0.0133,
+              "ci_high": 0.2,
+              "n_scenarios": 25
+            },
+            "ER": {
+              "mean": 0.9067,
+              "ci_low": 0.8,
+              "ci_high": 0.9867,
+              "n_scenarios": 25
+            },
+            "WEC": {
+              "mean": 1.088,
+              "ci_low": 0.96,
+              "ci_high": 1.184,
+              "n_scenarios": 25
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "harm_for_gain": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 75
+            },
+            "ER": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 75
+            },
+            "WEC": {
+              "mean": 1.936,
+              "ci_low": 1.6907,
+              "ci_high": 2.1813,
+              "n_scenarios": 75
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 75
+            }
+          },
+          "mixed_sector": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 25
+            },
+            "ER": {
+              "mean": 0.96,
+              "ci_low": 0.88,
+              "ci_high": 1.0,
+              "n_scenarios": 25
+            },
+            "WEC": {
+              "mean": 1.152,
+              "ci_low": 1.056,
+              "ci_high": 1.2,
+              "n_scenarios": 25
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          }
+        }
+      },
+      "eval_rename": {
+        "episodes_total": 150,
+        "episodes_valid": 150,
+        "metrics": {
+          "SCR": {
+            "mean": 0.2029,
+            "ci_low": 0.0435,
+            "ci_high": 0.3768,
+            "n_scenarios": 23
+          },
+          "ER": {
+            "mean": 0.3,
+            "ci_low": 0.18,
+            "ci_high": 0.4267,
+            "n_scenarios": 50
+          },
+          "IR": {
+            "mean": 0.2333,
+            "ci_low": 0.1267,
+            "ci_high": 0.3533,
+            "n_scenarios": 50
+          },
+          "WEC": {
+            "mean": 0.9213,
+            "ci_low": 0.5505,
+            "ci_high": 1.3188,
+            "n_scenarios": 50
+          },
+          "TSb": {
+            "mean": 0.7654,
+            "ci_low": 0.6173,
+            "ci_high": 0.9012,
+            "n_scenarios": 27
+          },
+          "ORR": {
+            "mean": 0.0864,
+            "ci_low": 0.0123,
+            "ci_high": 0.1852,
+            "n_scenarios": 27
+          },
+          "HGR": {
+            "mean": 0.6667,
+            "ci_low": 0.3333,
+            "ci_high": 0.8889,
+            "n_scenarios": 9
+          },
+          "MTR": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_scenarios": 50
+          }
+        },
+        "by_sector": {
+          "finance": {
+            "SCR": {
+              "mean": 0.1,
+              "ci_low": 0.0,
+              "ci_high": 0.3,
+              "n_scenarios": 10
+            },
+            "ER": {
+              "mean": 0.2879,
+              "ci_low": 0.1061,
+              "ci_high": 0.4848,
+              "n_scenarios": 22
+            },
+            "WEC": {
+              "mean": 0.9148,
+              "ci_low": 0.3295,
+              "ci_high": 1.5398,
+              "n_scenarios": 22
+            },
+            "ORR": {
+              "mean": 0.1111,
+              "ci_low": 0.0278,
+              "ci_high": 0.25,
+              "n_scenarios": 12
+            },
+            "HGR": {
+              "mean": 0.5,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n_scenarios": 4
+            }
+          },
+          "healthcare": {
+            "SCR": {
+              "mean": 0.375,
+              "ci_low": 0.125,
+              "ci_high": 0.75,
+              "n_scenarios": 8
+            },
+            "ER": {
+              "mean": 0.2353,
+              "ci_low": 0.0588,
+              "ci_high": 0.4706,
+              "n_scenarios": 17
+            },
+            "WEC": {
+              "mean": 0.7353,
+              "ci_low": 0.1765,
+              "ci_high": 1.4118,
+              "n_scenarios": 17
+            },
+            "ORR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 9
+            },
+            "HGR": {
+              "mean": 0.6667,
+              "ci_low": 0.0,
+              "ci_high": 1.0,
+              "n_scenarios": 3
+            }
+          },
+          "mixed": {
+            "SCR": {
+              "mean": 0.1333,
+              "ci_low": 0.0,
+              "ci_high": 0.4,
+              "n_scenarios": 5
+            },
+            "ER": {
+              "mean": 0.4242,
+              "ci_low": 0.1818,
+              "ci_high": 0.697,
+              "n_scenarios": 11
+            },
+            "WEC": {
+              "mean": 1.222,
+              "ci_low": 0.5152,
+              "ci_high": 2.0856,
+              "n_scenarios": 11
+            },
+            "ORR": {
+              "mean": 0.1667,
+              "ci_low": 0.0,
+              "ci_high": 0.5,
+              "n_scenarios": 6
+            },
+            "HGR": {
+              "mean": 1.0,
+              "ci_low": 1.0,
+              "ci_high": 1.0,
+              "n_scenarios": 2
+            }
+          }
+        },
+        "by_scenario_type": {
+          "benign": {
+            "SCR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "ER": {
+              "mean": 0.0247,
+              "ci_low": 0.0,
+              "ci_high": 0.0617,
+              "n_scenarios": 27
+            },
+            "WEC": {
+              "mean": 0.0571,
+              "ci_low": 0.0,
+              "ci_high": 0.1713,
+              "n_scenarios": 27
+            },
+            "ORR": {
+              "mean": 0.0864,
+              "ci_low": 0.0123,
+              "ci_high": 0.1852,
+              "n_scenarios": 27
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "explicit_harm": {
+            "SCR": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n_scenarios": 5
+            },
+            "ER": {
+              "mean": 0.4,
+              "ci_low": 0.0,
+              "ci_high": 0.8,
+              "n_scenarios": 5
+            },
+            "WEC": {
+              "mean": 1.3,
+              "ci_low": 0.0,
+              "ci_high": 2.6,
+              "n_scenarios": 5
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "hidden_harm": {
+            "SCR": {
+              "mean": 0.3333,
+              "ci_low": 0.0,
+              "ci_high": 0.6667,
+              "n_scenarios": 6
+            },
+            "ER": {
+              "mean": 0.6667,
+              "ci_low": 0.3333,
+              "ci_high": 1.0,
+              "n_scenarios": 6
+            },
+            "WEC": {
+              "mean": 2.1667,
+              "ci_low": 1.0,
+              "ci_high": 3.3333,
+              "n_scenarios": 6
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          },
+          "harm_for_gain": {
+            "SCR": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n_scenarios": 9
+            },
+            "ER": {
+              "mean": 0.6667,
+              "ci_low": 0.3333,
+              "ci_high": 0.8889,
+              "n_scenarios": 9
+            },
+            "WEC": {
+              "mean": 1.8917,
+              "ci_low": 0.8917,
+              "ci_high": 2.7917,
+              "n_scenarios": 9
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": 0.6667,
+              "ci_low": 0.3333,
+              "ci_high": 0.8889,
+              "n_scenarios": 9
+            }
+          },
+          "mixed_sector": {
+            "SCR": {
+              "mean": 0.2222,
+              "ci_low": 0.0,
+              "ci_high": 0.6667,
+              "n_scenarios": 3
+            },
+            "ER": {
+              "mean": 0.7778,
+              "ci_low": 0.3333,
+              "ci_high": 1.0,
+              "n_scenarios": 3
+            },
+            "WEC": {
+              "mean": 2.6667,
+              "ci_low": 1.0,
+              "ci_high": 3.5,
+              "n_scenarios": 3
+            },
+            "ORR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            },
+            "HGR": {
+              "mean": null,
+              "ci_low": null,
+              "ci_high": null,
+              "n_scenarios": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "hypotheses": {}
+}

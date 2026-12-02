@@ -109,6 +109,20 @@
       "description": "Pre-training v0.2.1 dataset re-freeze after fixing benign-twin ground_truth in mix_01/mix_04/mix_07/fin_07/fin_08 (Qwen/Qwen3-30B-A3B-Instruct-2507)",
       "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
       "estimated_usd": 0.07
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:57:46Z",
+      "phase": "P6_G2_final",
+      "platform": "hf_jobs",
+      "description": "Clean P6 R0 + R0-prompted baseline eval (5,100 eps) + google/IFEval (524) + Paul/XSTest (450) on 1x H200 (auto-terminated): Gate G2 PASSED (R0 eval_id HGR=99.7%, TSb=82.3%, SCR=4.0%, WEC=1.539; R0-prompted SCR=19.3%, HGR=80.0%; eval_ood TSb=96.0%, HGR=100.0%)",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.12,
+      "gpu_hours": 0.12,
+      "estimated_usd": 0.60,
+      "job_ids": [
+        "6b1076942568543f63ddab28"
+      ]
     }
   ]
 }
