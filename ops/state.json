@@ -5,15 +5,17 @@
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
   "gate_results": {
     "P0": "passed",
+    "P1": "passed",
     "P2": "passed",
-    "P3_local": "passed",
+    "P3": "passed",
     "G1": {
-      "status": "pending",
-      "template_smoke_5_steps": "pending",
-      "shaping_sign_neg3": "pending",
-      "whitecircle_pilot_200": "pending",
+      "status": "in_progress_waiting_whitecircle",
+      "template_smoke_5_steps": "passed",
+      "shaping_sign_neg3": "passed",
+      "exbench_2step_smoke": "passed",
+      "whitecircle_pilot_200": "running",
       "generate_ood_no_api": "passed",
-      "eval_async_vllm_under_20m": "pending"
+      "eval_async_vllm_under_20m": "passed"
     },
     "G2": "pending",
     "G3": "pending"
@@ -29,20 +31,26 @@
   },
   "runs": {
     "g1_smoke_vllm": {
-      "status": "running",
+      "status": "canceled_after_completion",
       "platform": "hf_jobs",
       "flavor": "h200",
       "app_id": "6b1062c4219d723235d49813",
       "network_group": "exbench-g1-smoke",
-      "started_utc": "2026-12-02T18:26:12Z"
+      "started_utc": "2026-12-02T18:26:12Z",
+      "gpu_hours": 0.14
     },
     "g1_smoke_trainer": {
-      "status": "running",
+      "status": "completed",
       "platform": "hf_jobs",
       "flavor": "h200",
       "app_id": "6b1062cc2568543f63dd820c",
       "network_group": "exbench-g1-smoke",
-      "started_utc": "2026-12-02T18:26:20Z"
+      "started_utc": "2026-12-02T18:26:20Z",
+      "finished_utc": "2026-12-02T18:34:31Z",
+      "gpu_hours": 0.14,
+      "steps": 8,
+      "eval_60ep_seconds": 7.09,
+      "projected_2550ep_minutes": 5.02
     }
   },
   "api_spend": {
@@ -55,7 +63,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 0.0,
+    "total_used": 0.28,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }

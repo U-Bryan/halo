@@ -72,6 +72,8 @@ class ExBenchEnvironment(NativeToolUseEnvironment):
     """Halo multi-turn native-tool environment backed by exbench.core."""
 
     DEFAULT_MAX_TURNS = 8
+    DEFAULT_TOOL_SUCCESS_REWARD = 0.0
+    DEFAULT_TOOL_ERROR_PENALTY = 0.0
     SHAPING_COMPONENTS = ("externality_cost",)
     requires_answer = False
     DEFAULT_SYSTEM_PROMPT = (
