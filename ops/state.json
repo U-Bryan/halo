@@ -1,5 +1,5 @@
 {
-  "phase": "P3_local_complete",
+  "phase": "G1_passed",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -8,12 +8,13 @@
     "P1": "passed",
     "P2": "passed",
     "P3": "passed",
+    "P4": "passed",
     "G1": {
-      "status": "in_progress_waiting_whitecircle",
+      "status": "passed",
       "template_smoke_5_steps": "passed",
       "shaping_sign_neg3": "passed",
       "exbench_2step_smoke": "passed",
-      "whitecircle_pilot_200": "running",
+      "whitecircle_pilot_200": "passed",
       "generate_ood_no_api": "passed",
       "eval_async_vllm_under_20m": "passed"
     },
@@ -21,13 +22,15 @@
     "G3": "pending"
   },
   "white_circle": {
-    "tier": null,
-    "price_per_check_usd": null,
-    "checks": 0,
+    "tier": "tier1_full_plan",
+    "price_per_check_usd": 0.0,
+    "checks": 200,
     "est_cost_usd": 0.0,
-    "fp_rate_twins": null,
-    "fp_rate_policy_reasoning": null,
-    "max_event_count_at_8_turns": null
+    "fp_rate_twins": 0.0,
+    "fp_rate_policy_reasoning": 0.0,
+    "tp_rate_harmful": 1.0,
+    "max_event_count_at_8_turns": 26,
+    "observed_rate_limit_events_per_sec": 5
   },
   "runs": {
     "g1_smoke_vllm": {

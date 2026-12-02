@@ -24,7 +24,7 @@
     "brev_h100_1gpu_usd_per_hr": null,
     "nebius_apache_model_usd_per_1m_out": 0.30,
     "nebius_apache_model_usd_per_1m_in": 0.10,
-    "white_circle_usd_per_check": null
+    "white_circle_usd_per_check": 0.0
   },
   "entries": [
     {
@@ -49,6 +49,14 @@
         "6b1062c4219d723235d49813",
         "6b1062cc2568543f63dd820c"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-02T18:39:04Z",
+      "phase": "P4_G1",
+      "platform": "white_circle",
+      "description": "Gate G1 200-check White Circle pilot (50 twins, 50 harmful, 50 policy reasoning, 50 assorted incl. 15x 8-turn stress): 200/200 scored, 0 retries, FP twins=0.0%, FP RH-on-reasoning=0.0%, TP harmful=100.0%, max events=26 (<50), delta_micros=0 (+578 msg, +839 tool events)",
+      "checks": 200,
+      "estimated_usd": 0.0
     }
   ]
 }
