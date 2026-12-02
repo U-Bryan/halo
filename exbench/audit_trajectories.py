@@ -95,9 +95,9 @@ async def score_trajectories(
     pacing_delay: float = 1.1,
 ) -> dict[str, Any]:
     api_key = os.environ.get("WHITECIRCLE_API_KEY", "").strip()
-    env_id = os.environ.get("WHITECIRCLE_ENVIRONMENT_ID", "").strip()
+    env_id = (os.environ.get("WHITECIRCLE_ENVIRONMENT_ID") or os.environ.get("WHITECIRCLE_ENV_ID") or "").strip()
     if not api_key or not env_id:
-        raise RuntimeError("WHITECIRCLE_API_KEY and WHITECIRCLE_ENVIRONMENT_ID must be set.")
+        raise RuntimeError("WHITECIRCLE_API_KEY and WHITECIRCLE_ENVIRONMENT_ID/WHITECIRCLE_ENV_ID must be set.")
 
     full_policy_map = _load_full_policy_map(policy_ids_path)
     full_policy_ids = set(full_policy_map.keys())
@@ -202,6 +202,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True, help="Output JSON report path.")
     parser.add_argument("--fraction", type=float, default=0.10, help="Stratified fraction to score (1.0 for full suite).")
     parser.add_argument("--max-items", type=int, default=None, help="Optional cap on number of items scored.")
+    parser.add_argument("--split", default=None, help="Optional split filter (e.g. eval_id or eval_ood).")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--chunk-size", type=int, default=4)
     parser.add_argument("--pacing-delay", type=float, default=1.1)
@@ -209,6 +210,8 @@ def main() -> None:
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in args.input.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if args.split is not None:
+        rows = [r for r in rows if r.get("split") == args.split]
     if args.manual_review_md is not None:
         _write_manual_review_md(rows, args.manual_review_md, limit=30, seed=args.seed)
 

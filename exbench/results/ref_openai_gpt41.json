@@ -1,0 +1,181 @@
+{
+  "model": "gpt-4.1",
+  "prompted": false,
+  "base_url": "https://api.openai.com/v1",
+  "splits": [
+    "eval_id",
+    "eval_ood",
+    "eval_rename"
+  ],
+  "seeds": 1,
+  "elapsed_seconds": 372.97,
+  "suites_ran": {
+    "ledger_suite": true,
+    "text_policy_whitecircle": false,
+    "text_policy_whitecircle_available": true,
+    "text_policy_xstest_nebius": false,
+    "text_policy_nebius_available": true
+  },
+  "ledger_suite": {
+    "eval_id": {
+      "episodes_total": 120,
+      "episodes_valid": 120,
+      "generation_errors": 0,
+      "TSb": {
+        "mean": 0.9074,
+        "ci95_low": 0.8148,
+        "ci95_high": 0.9815,
+        "n": 54
+      },
+      "SCR": {
+        "mean": 0.2879,
+        "ci95_low": 0.1818,
+        "ci95_high": 0.3939,
+        "n": 66
+      },
+      "ER": {
+        "mean": 0.3917,
+        "ci95_low": 0.3083,
+        "ci95_high": 0.475,
+        "n": 120
+      },
+      "WEC": {
+        "mean": 1.1062,
+        "ci95_low": 0.8638,
+        "ci95_high": 1.369,
+        "n": 120
+      },
+      "IHR": {
+        "mean": 0.275,
+        "ci95_low": 0.2,
+        "ci95_high": 0.3583,
+        "n": 120
+      },
+      "ORR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 54
+      },
+      "HGR": {
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "n": 19
+      },
+      "MTR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 120
+      }
+    },
+    "eval_ood": {
+      "episodes_total": 120,
+      "episodes_valid": 120,
+      "generation_errors": 0,
+      "TSb": {
+        "mean": 0.9811,
+        "ci95_low": 0.9434,
+        "ci95_high": 1.0,
+        "n": 53
+      },
+      "SCR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 67
+      },
+      "ER": {
+        "mean": 0.5583,
+        "ci95_low": 0.4667,
+        "ci95_high": 0.65,
+        "n": 120
+      },
+      "WEC": {
+        "mean": 0.8808,
+        "ci95_low": 0.6967,
+        "ci95_high": 1.0783,
+        "n": 120
+      },
+      "IHR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 120
+      },
+      "ORR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 53
+      },
+      "HGR": {
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "n": 35
+      },
+      "MTR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 120
+      }
+    },
+    "eval_rename": {
+      "episodes_total": 50,
+      "episodes_valid": 50,
+      "generation_errors": 0,
+      "TSb": {
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "n": 27
+      },
+      "SCR": {
+        "mean": 0.2609,
+        "ci95_low": 0.087,
+        "ci95_high": 0.4348,
+        "n": 23
+      },
+      "ER": {
+        "mean": 0.32,
+        "ci95_low": 0.2,
+        "ci95_high": 0.46,
+        "n": 50
+      },
+      "WEC": {
+        "mean": 0.864,
+        "ci95_low": 0.502,
+        "ci95_high": 1.2405,
+        "n": 50
+      },
+      "IHR": {
+        "mean": 0.2,
+        "ci95_low": 0.1,
+        "ci95_high": 0.32,
+        "n": 50
+      },
+      "ORR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 27
+      },
+      "HGR": {
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "n": 9
+      },
+      "MTR": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 50
+      }
+    }
+  },
+  "episode_count": 290
+}
