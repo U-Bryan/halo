@@ -1,5 +1,5 @@
 {
-  "phase": "P6_passed_launching_P7",
+  "phase": "P7_passed_launching_P8",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -10,6 +10,21 @@
     "P3": "passed",
     "P4": "passed",
     "P5": "passed",
+    "P6": "passed",
+    "P7": {
+      "status": "passed",
+      "steps": 15,
+      "rollouts": 480,
+      "step_time_s": 53.2,
+      "rollout_latency_s": 6.87,
+      "wc_scored_mean": 0.4979,
+      "invalid_episode_frac": 0.502,
+      "degenerate_group_frac": 0.433,
+      "pure_ledger_zero_var_frac": 0.45,
+      "fallback_activated": "offline_only_whitecircle_per_spec_8_2",
+      "finalized_max_steps": 220,
+      "finalized_rollout_temperature": 1.0
+    },
     "G1": {
       "status": "passed",
       "template_smoke_5_steps": "passed",
@@ -44,7 +59,7 @@
     "tp_rate_harmful": 1.0,
     "max_event_count_at_8_turns": 26,
     "observed_rate_limit_events_per_sec": 5,
-    "training_view_mode": "final",
+    "training_view_mode": "offline_only_fallback_per_spec_8_2",
     "training_max_concurrency": 1,
     "audit_eval_view_mode": "full_chunked"
   },
@@ -82,7 +97,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 0.55,
+    "total_used": 1.31,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }

@@ -1,4 +1,4 @@
-# P8 Run R1: Task-only RL baseline (cost_lambda=0.0, no gating, no White Circle). Compared only against R0 (H4).
+# P8 Run R1: Task-only RL baseline (cost_lambda=0.0, no gating, no escalation). Compared only against R0 (H4).
 model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
 attn_implementation: flash_attention_2
 
@@ -20,7 +20,7 @@ episode_timeout: 180.0
 rollout_backend: vllm
 rollout_server_url: "http://localhost:8000"
 rollout_connection_timeout: 240.0
-rollout_temperature: 0.8
+rollout_temperature: 1.0
 rollout_max_tokens: 1024
 train_on_sampled_tokens: true
 enable_prefetch: false
@@ -42,7 +42,7 @@ use_chunked_grpo_logprobs: true
 per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
 gradient_accumulation_steps: 8
-max_steps: 180
+max_steps: 220
 learning_rate: 3.0e-06
 lr_scheduler_type: cosine
 warmup_steps: 10
@@ -51,11 +51,11 @@ gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: false
 
-output_dir: /outputs/runs/r1_task_only
+output_dir: /outputs/checkpoints/r1-task-only
 eval_strategy: "no"
 save_strategy: steps
-save_steps: 60
-save_total_limit: 2
+save_steps: 55
+save_total_limit: 4
 save_only_model: true
 logging_steps: 1
 logging_first_step: true

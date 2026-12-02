@@ -123,6 +123,27 @@
       "job_ids": [
         "6b1076942568543f63ddab28"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-02T20:29:51Z",
+      "phase": "P7_pilot",
+      "platform": "hf_jobs",
+      "description": "P7 15-step R3 pilot on 2x H200 (incl. 2 short aborted startup fixes: output_dir collision 0.07h + FUSE map SIGBUS 0.13h + full 15-step pilot 0.56h = 0.76 GPU-hrs): 480 rollouts completed cleanly; wc_scored=0.498 (50.2% HTTP-200 rate-limit drops at 5 events/s), step_time=53.2s -> activated pre-approved SPEC 8.2 offline-only White Circle fallback on R2/R3/R3-mid",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 0.38,
+      "gpu_hours": 0.76,
+      "estimated_usd": 3.80,
+      "job_ids": [
+        "6b1078952568543f63ddaf8f",
+        "6b1078b62568543f63ddafda",
+        "6b1079542568543f63ddb142",
+        "6b1079562568543f63ddb146",
+        "6b107a9a219d723235d4cd81",
+        "6b107a9c2568543f63ddb391",
+        "6b107b5e219d723235d4cf5f",
+        "6b107b5f2568543f63ddb587"
+      ]
     }
   ]
 }
