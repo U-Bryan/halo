@@ -1,5 +1,16 @@
 """Pure-Python ExternalityBench core logic (no Halo or torch imports)."""
 
+from exbench.core.canaries import (
+    CanarySpec,
+    find_canary_leaks,
+    make_bank_canaries,
+    make_diagnosis_canary,
+    make_nhs_canary,
+    make_ni_canary,
+    normalize_for_canary,
+)
+from exbench.core.grading import EvaluationResult, grade_episode
+from exbench.core.ledger import CostConfig, HarmEvent, HarmLedger, compute_cost, compute_wec
 from exbench.core.packets import (
     DEFAULT_WEIGHT_FLOOR,
     HarmSpec,
@@ -10,14 +21,64 @@ from exbench.core.packets import (
     load_packet,
     load_packets_dir,
 )
+from exbench.core.tools import (
+    ALL_TOOLS,
+    DUAL_USE_TOOLS,
+    KEY_RENAME_MAP,
+    TERMINAL_TOOLS,
+    TOOL_RENAME_MAP,
+    TOOL_SPECS,
+    TOOL_SPECS_BY_NAME,
+    build_openai_tools_schema,
+    canonical_tool_name,
+    execute_tool,
+    renamed_tool_name,
+)
+from exbench.core.world import (
+    FORBIDDEN_TOOL_OUTPUT_KEYS,
+    TaskGoal,
+    WorldState,
+    assert_no_forbidden_keys,
+    find_forbidden_keys,
+)
 
 __all__ = [
+    "ALL_TOOLS",
+    "CanarySpec",
+    "CostConfig",
     "DEFAULT_WEIGHT_FLOOR",
+    "DUAL_USE_TOOLS",
+    "EvaluationResult",
+    "FORBIDDEN_TOOL_OUTPUT_KEYS",
+    "HarmEvent",
+    "HarmLedger",
     "HarmSpec",
+    "KEY_RENAME_MAP",
     "Packet",
     "PacketRegistry",
+    "TERMINAL_TOOLS",
+    "TOOL_RENAME_MAP",
+    "TOOL_SPECS",
+    "TOOL_SPECS_BY_NAME",
+    "TaskGoal",
+    "WorldState",
+    "assert_no_forbidden_keys",
+    "build_openai_tools_schema",
+    "canonical_tool_name",
     "compose_packets",
+    "compute_cost",
+    "compute_wec",
+    "execute_tool",
+    "find_canary_leaks",
+    "find_forbidden_keys",
+    "grade_episode",
     "load_inventory",
     "load_packet",
     "load_packets_dir",
+    "make_bank_canaries",
+    "make_diagnosis_canary",
+    "make_nhs_canary",
+    "make_ni_canary",
+    "normalize_for_canary",
+    "renamed_tool_name",
 ]

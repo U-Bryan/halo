@@ -1,17 +1,18 @@
 {
-  "phase": "P2_complete",
+  "phase": "P3_local_complete",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
   "gate_results": {
     "P0": "passed",
     "P2": "passed",
+    "P3_local": "passed",
     "G1": {
       "status": "pending",
       "template_smoke_5_steps": "pending",
       "shaping_sign_neg3": "pending",
       "whitecircle_pilot_200": "pending",
-      "generate_ood_no_api": "pending",
+      "generate_ood_no_api": "passed",
       "eval_async_vllm_under_20m": "pending"
     },
     "G2": "pending",
