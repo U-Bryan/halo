@@ -65,6 +65,7 @@ hf jobs run ${DRY_FLAG} \
     --secrets WHITECIRCLE_ENVIRONMENT_ID \
     -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
     -e HF_HOME=/outputs/hf \
+    -e HF_DATASETS_CACHE=/tmp/hf_datasets_cache \
     -e PYTHONPATH=/workspace:/code \
     -e RUN_TAG="${RUN_TAG}" \
     -e CONFIG_BASE="${CONFIG_BASE}" \
@@ -94,6 +95,8 @@ raise SystemExit(\"Timed out waiting for vLLM health\")
 "
       torchrun --nproc_per_node=1 /code/exbench/train_exbench.py "/code/configs/${CONFIG_BASE}" \
         --output_dir="/outputs/checkpoints/${RUN_TAG}" \
+        --dataset_num_proc=1 \
+        --dataloader_num_workers=0 \
         --rollout_server_url="${VLLM_URL}" \
         --rollout_group_port=51216 2>&1 | tee "/outputs/logs/${RUN_TAG}/train.log"
     '
