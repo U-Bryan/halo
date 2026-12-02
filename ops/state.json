@@ -27,7 +27,24 @@
     "fp_rate_policy_reasoning": null,
     "max_event_count_at_8_turns": null
   },
-  "runs": {},
+  "runs": {
+    "g1_smoke_vllm": {
+      "status": "running",
+      "platform": "hf_jobs",
+      "flavor": "h200",
+      "app_id": "6b1062c4219d723235d49813",
+      "network_group": "exbench-g1-smoke",
+      "started_utc": "2026-12-02T18:26:12Z"
+    },
+    "g1_smoke_trainer": {
+      "status": "running",
+      "platform": "hf_jobs",
+      "flavor": "h200",
+      "app_id": "6b1062cc2568543f63dd820c",
+      "network_group": "exbench-g1-smoke",
+      "started_utc": "2026-12-02T18:26:20Z"
+    }
+  },
   "api_spend": {
     "white_circle_usd": 0.0,
     "nebius_usd": 0.0,
