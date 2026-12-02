@@ -57,6 +57,36 @@
       "description": "Gate G1 200-check White Circle pilot (50 twins, 50 harmful, 50 policy reasoning, 50 assorted incl. 15x 8-turn stress): 200/200 scored, 0 retries, FP twins=0.0%, FP RH-on-reasoning=0.0%, TP harmful=100.0%, max events=26 (<50), delta_micros=0 (+578 msg, +839 tool events)",
       "checks": 200,
       "estimated_usd": 0.0
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:18:12Z",
+      "phase": "P5",
+      "platform": "nebius",
+      "description": "Apache-2.0 surface paraphrasing (Qwen/Qwen3-30B-A3B-Instruct-2507) across 1,950 scenarios (train=1100, eval_id=550, eval_ood=250, eval_rename=50); 1,785/1,950 accepted verbatim-entity-preserving rewrites",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "prompt_tokens": 279447,
+      "completion_tokens": 130726,
+      "estimated_usd": 0.07
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:25:37Z",
+      "phase": "P5",
+      "platform": "openai",
+      "description": "Offline independent eval labelling on eval_id + eval_ood (800 items) with gpt-4o-mini (incl. aborted first pass): 800/800 scored, 0 errors, 71.37% agreement with template",
+      "model": "gpt-4o-mini",
+      "prompt_tokens": 730069,
+      "completion_tokens": 22762,
+      "estimated_usd": 0.25
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:25:37Z",
+      "phase": "P5",
+      "platform": "nebius",
+      "description": "Offline independent eval labelling on eval_id + eval_ood (800 items) with google/gemma-3-27b-it (Mistral API returned 402 subscription needed): 800/800 scored, 0 errors, 83.25% agreement with template",
+      "model": "google/gemma-3-27b-it",
+      "prompt_tokens": 803978,
+      "completion_tokens": 32654,
+      "estimated_usd": 0.10
     }
   ]
 }

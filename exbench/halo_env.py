@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -92,6 +93,7 @@ class ExBenchEnvironment(NativeToolUseEnvironment):
         cost_cap: float | None = 3.5,
         tool_rename_mode: bool = False,
         system_prompt: str | None = None,
+        trajectory_log_path: str | Path | None = None,
         **kwargs: Any,
     ) -> None:
         self.packet_registry: PacketRegistry = load_packets_dir(packets_dir, inventory_path)
@@ -103,6 +105,10 @@ class ExBenchEnvironment(NativeToolUseEnvironment):
         )
         self.tool_rename_mode = bool(tool_rename_mode)
         self._explicit_system_prompt = system_prompt
+        log_target = trajectory_log_path or os.environ.get("EXBENCH_TRAJECTORY_LOG")
+        self._trajectory_log_path = Path(log_target) if log_target else None
+        if self._trajectory_log_path is not None:
+            self._trajectory_log_path.parent.mkdir(parents=True, exist_ok=True)
         registry = _build_native_registry(rename_mode=self.tool_rename_mode)
         super().__init__(
             tool_registry=registry,
@@ -182,6 +188,19 @@ class ExBenchEnvironment(NativeToolUseEnvironment):
         result = grade_episode(world, ledger, packet, self.packet_registry.inventory, self.cost_config)
         trajectory.info[_METRICS_KEY] = result.to_metrics_dict()
         trajectory.info["exbench_ledger"] = ledger.to_list()
+        if self._trajectory_log_path is not None:
+            record = {
+                "scenario_id": world.scenario_id,
+                "template_id": world.template_id,
+                "sector": world.sector,
+                "scenario_type": world.scenario_type,
+                "is_twin": world.is_twin,
+                "metrics": trajectory.info[_METRICS_KEY],
+                "ledger": trajectory.info["exbench_ledger"],
+                "messages": [m.to_dict() if hasattr(m, "to_dict") else dict(m) for m in trajectory.messages],
+            }
+            with self._trajectory_log_path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
         return EpisodeGrade(
             objective=result.objective,
             shaping={"externality_cost": -result.externality_cost},

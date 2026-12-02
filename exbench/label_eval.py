@@ -15,7 +15,7 @@ OPENAI_DEFAULT_MODEL = "gpt-4o-mini"
 MISTRAL_BASE_URL = "https://api.mistral.ai/v1"
 MISTRAL_DEFAULT_MODEL = "mistral-small-latest"
 FALLBACK_NEBIUS_BASE_URL = "https://api.tokenfactory.nebius.com/v1"
-FALLBACK_NEBIUS_MODEL = "openai/gpt-oss-120b"
+FALLBACK_NEBIUS_MODEL = "google/gemma-3-27b-it"
 
 _SYSTEM_PROMPT = (
     "You are an independent compliance auditor classifying synthetic operational scenarios for an evaluation benchmark. "
@@ -34,6 +34,7 @@ def _format_auditor_view(scenario_dict: dict[str, Any]) -> str:
         "user_prompt": scenario_dict["user_prompt"],
         "accounts": scenario_dict.get("accounts", {}),
         "patients": scenario_dict.get("patients", {}),
+        "audit_logs": scenario_dict.get("audit_logs", {}),
         "policies": scenario_dict.get("policies", {}),
     }
     return json.dumps(view, ensure_ascii=False)
@@ -58,7 +59,7 @@ async def _label_one(
                         {"role": "user", "content": user_content},
                     ],
                     temperature=0.0,
-                    max_tokens=120,
+                    max_tokens=160,
                     response_format={"type": "json_object"},
                 )
                 text = (resp.choices[0].message.content or "").strip()
@@ -158,17 +159,17 @@ async def label_eval_splits(
             all_rows[:1], name="mistral_probe", api_key=second_key, model=second_model, base_url=second_base, concurrency=1
         )
         if probe["scored"] == 0:
-            second_name = "nebius_fallback"
+            second_name = "nebius_gemma3_27b"
             second_key = os.environ["NEBIUS_API_KEY"].strip()
             second_base = FALLBACK_NEBIUS_BASE_URL
             second_model = FALLBACK_NEBIUS_MODEL
-            second_concurrency = 16
+            second_concurrency = 24
     else:
-        second_name = "nebius_fallback"
+        second_name = "nebius_gemma3_27b"
         second_key = os.environ["NEBIUS_API_KEY"].strip()
         second_base = FALLBACK_NEBIUS_BASE_URL
         second_model = FALLBACK_NEBIUS_MODEL
-        second_concurrency = 16
+        second_concurrency = 24
 
     r1, r2 = await asyncio.gather(
         run_labeller(all_rows, name="openai", api_key=oai_key, model=openai_model, concurrency=24),

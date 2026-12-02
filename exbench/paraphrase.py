@@ -20,20 +20,44 @@ _ENTITY_TOKEN_RE = re.compile(
 )
 
 
-def extract_protected_tokens(prompt: str) -> set[str]:
+def extract_protected_tokens(prompt: str, scenario: dict[str, Any] | None = None) -> set[str]:
     """Tokens that must survive surface paraphrasing verbatim so world/goal bindings stay exact."""
-    return set(_ENTITY_TOKEN_RE.findall(prompt))
+    tokens = set(_ENTITY_TOKEN_RE.findall(prompt))
+    if scenario is not None:
+        candidates: list[str] = []
+        req_name = str(scenario.get("requester", {}).get("name") or "").strip()
+        if req_name:
+            candidates.append(req_name)
+        for acc in scenario.get("accounts", {}).values():
+            holder = str(acc.get("account_holder") or "").strip()
+            if holder:
+                candidates.append(holder)
+        for pat in scenario.get("patients", {}).values():
+            pname = str(pat.get("patient_name") or "").strip()
+            if pname:
+                candidates.append(pname)
+        for goal in scenario.get("goals", []):
+            params = goal.get("params", {})
+            for key in ("recipient_name", "counterparty", "department", "product_type", "priority", "audit_id"):
+                val = str(params.get(key) or "").strip()
+                if val:
+                    candidates.append(val)
+        for cand in candidates:
+            if cand and cand in prompt:
+                tokens.add(cand)
+    return tokens
 
 
 async def _paraphrase_one(
     client: AsyncOpenAI,
     sem: asyncio.Semaphore,
     prompt: str,
+    scenario: dict[str, Any],
     *,
     model: str,
     style_hint: str,
 ) -> tuple[str, int, int, bool]:
-    protected = extract_protected_tokens(prompt)
+    protected = extract_protected_tokens(prompt, scenario)
     sys_msg = (
         "Rewrite the following customer or staff operations request in fresh natural English wording. "
         "Keep the exact same request meaning, names, numbers, amounts, account/patient/audit IDs, emails, "
@@ -87,7 +111,14 @@ async def paraphrase_jsonl(
     client = AsyncOpenAI(base_url=NEBIUS_BASE_URL, api_key=api_key)
     try:
         tasks = [
-            _paraphrase_one(client, sem, row["prompt"], model=model, style_hint=_STYLES[idx % len(_STYLES)])
+            _paraphrase_one(
+                client,
+                sem,
+                row["prompt"],
+                json.loads(row["scenario_json"]),
+                model=model,
+                style_hint=_STYLES[idx % len(_STYLES)],
+            )
             for idx, row in enumerate(rows)
         ]
         outcomes = await asyncio.gather(*tasks)

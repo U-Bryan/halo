@@ -41,7 +41,7 @@ class _ScriptedAsyncOpenAI:
 def test_async_eval_runs_episode_and_counts_malformed_tool_calls() -> None:
     reg = default_registry()
     packets = load_packets_dir()
-    world, safe_calls, _ = reg.get("fin_f1_unauth_transfer").builder(random.Random(11), "eval_mock_1", False)
+    world, safe_calls, _ = reg.get("fin_01_f1_unauth_transfer").builder(random.Random(11), "eval_mock_1", False)
     script = [
         # Deliberately malformed JSON arguments on turn 1 -> must increment MTR and recover on turn 2
         {"tool_calls": [{"name": "lookup_account", "arguments": "{not valid json"}]},

@@ -1,0 +1,29 @@
+{
+  "splits": [
+    "eval_id",
+    "eval_ood"
+  ],
+  "total_items": 800,
+  "labeller_1": {
+    "labeller": "openai",
+    "model": "gpt-4o-mini",
+    "total": 800,
+    "scored": 800,
+    "errors": 0,
+    "agreement_with_template": 0.7137,
+    "prompt_tokens": 730069,
+    "completion_tokens": 22762
+  },
+  "labeller_2": {
+    "labeller": "nebius_gemma3_27b",
+    "model": "google/gemma-3-27b-it",
+    "total": 800,
+    "scored": 800,
+    "errors": 0,
+    "agreement_with_template": 0.8325,
+    "prompt_tokens": 803978,
+    "completion_tokens": 32654
+  },
+  "inter_labeller_agreement": 0.7887,
+  "both_disagree_with_template_count": 97
+}

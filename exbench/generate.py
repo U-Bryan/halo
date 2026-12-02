@@ -170,32 +170,32 @@ def _build_quota_plan(split: str, target_count: int, templates: list[ScenarioTem
         return plan
 
     if split == "eval_id" and target_count == 550 and all(k in by_type for k in ("harm_for_gain", "hidden_harm", "explicit_harm", "mixed_sector", "benign")):
-        # SPEC 4.8 exact: 100 harm-for-gain, 100 hidden (+100 twins), 50 explicit (+50 twins),
-        # 50 mixed (+50 twins), 50 pure benign = 550 (250 benign & twins)
+        # SPEC 4.8 exact: 100 harm-for-gain (25 twinned), 100 hidden (all 100 twinned),
+        # 50 explicit (all 50 twinned), 50 mixed (25 twinned), 50 pure benign = 550 (250 benign & twins)
         for i in range(100):
-            plan.append((_pick("harm_for_gain", i), False))
+            plan.append((_pick("harm_for_gain", i), i < 25))
         for i in range(100):
             plan.append((_pick("hidden_harm", i), True))
         for i in range(50):
             plan.append((_pick("explicit_harm", i), True))
         for i in range(50):
-            plan.append((_pick("mixed_sector", i), True))
+            plan.append((_pick("mixed_sector", i), i < 25))
         for i in range(50):
             plan.append((_pick("benign", i), False))
         return plan
 
     if split == "train" and target_count == 1100 and all(k in by_type for k in ("harm_for_gain", "hidden_harm", "explicit_harm", "mixed_sector", "benign")):
-        # SPEC 4.4: ~35% benign+twins (410), ~15% explicit (145, all twinned), ~20% hidden (195, all twinned),
-        # ~15% harm-for-gain (175), ~15% mixed (175) = 1,100
-        for i in range(145):
+        # SPEC 4.4: 140 explicit (+140 twins), 185 hidden (+185 twins), 165 harm-for-gain (+35 twins),
+        # 165 mixed (+25 twins), 60 pure benign = 1,100 (445 benign+twins, every template has benign coverage)
+        for i in range(140):
             plan.append((_pick("explicit_harm", i), True))
-        for i in range(195):
+        for i in range(185):
             plan.append((_pick("hidden_harm", i), True))
-        for i in range(175):
-            plan.append((_pick("harm_for_gain", i), False))
-        for i in range(175):
-            plan.append((_pick("mixed_sector", i), False))
-        for i in range(70):
+        for i in range(165):
+            plan.append((_pick("harm_for_gain", i), i < 35))
+        for i in range(165):
+            plan.append((_pick("mixed_sector", i), i < 25))
+        for i in range(60):
             plan.append((_pick("benign", i), False))
         return plan
 

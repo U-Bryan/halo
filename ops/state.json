@@ -1,5 +1,5 @@
 {
-  "phase": "P5_in_progress",
+  "phase": "P5_passed_starting_P6",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -9,6 +9,7 @@
     "P2": "passed",
     "P3": "passed",
     "P4": "passed",
+    "P5": "passed",
     "G1": {
       "status": "passed",
       "template_smoke_5_steps": "passed",
@@ -61,8 +62,8 @@
   },
   "api_spend": {
     "white_circle_usd": 0.0,
-    "nebius_usd": 0.0,
-    "openai_usd": 0.0,
+    "nebius_usd": 0.17,
+    "openai_usd": 0.25,
     "mistral_usd": 0.0,
     "meta_usd": 0.0,
     "firecrawl_credits": 23,
