@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ExternalityBench pre-commit guard:
+# 1. Reject staged files > 5 MB (competition hard limit is 10 MB per file, 100 MB total).
+# 2. Reject staged symlinks (git mode 120000), except Halo's existing .claude/skills and .agents/skills.
+# 3. Reject staged .env files (except .env.example) and common API key / secret patterns.
+
+MAX_BYTES=$((5 * 1024 * 1024))
+
+while IFS= read -r -d '' path; do
+    # Check symlink mode in index
+    mode=$(git ls-files -s -- "$path" | awk '{print $1}')
+    if [ "$mode" = "120000" ] && [ "$path" != ".claude/skills" ] && [ "$path" != ".agents/skills" ]; then
+        echo "ERROR: Refusing to commit symlink: $path" >&2
+        exit 1
+    fi
+
+    # Reject .env files
+    case "$(basename "$path")" in
+        .env|*.env)
+            if [ "$(basename "$path")" != ".env.example" ]; then
+                echo "ERROR: Refusing to commit env file: $path" >&2
+                exit 1
+            fi
+            ;;
+    esac
+
+    # Check staged blob size
+    size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
+    if [ "$size" -gt "$MAX_BYTES" ]; then
+        echo "ERROR: Staged file exceeds 5 MB limit ($size bytes): $path" >&2
+        exit 1
+    fi
+
+    # Scan staged content for common secret / private key patterns
+    if git show ":$path" | grep -E -q '(-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|sk-[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{20,}|fc-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|ak-[A-Za-z0-9]{16,}|wc_[A-Za-z0-9_-]{16,})'; then
+        echo "ERROR: Potential secret detected in staged file: $path" >&2
+        exit 1
+    fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)

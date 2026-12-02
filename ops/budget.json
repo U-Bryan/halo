@@ -1,0 +1,28 @@
+{
+  "caps": {
+    "gpu_total_planned_hours": 74.0,
+    "gpu_reserve_hours": 26.0,
+    "r3_gpu_hours": 22.0,
+    "r2_gpu_hours": 15.0,
+    "r1_gpu_hours": 12.0,
+    "r3_mid_gpu_hours": 15.0,
+    "white_circle_usd": 450.0,
+    "nebius_usd": 100.0,
+    "openai_api_usd": 35.0,
+    "mistral_labels_usd": 15.0,
+    "meta_usd": 30.0,
+    "firecrawl_credits": 2000,
+    "openrouter_usd": 10.0
+  },
+  "observed_prices": {
+    "hf_jobs_h200_1gpu_usd_per_hr": 5.0,
+    "hf_jobs_h200_2gpu_usd_per_hr": 10.0,
+    "hf_jobs_h200_4gpu_usd_per_hr": 20.0,
+    "hf_jobs_rtx_pro_6000_1gpu_usd_per_hr": 2.75,
+    "modal_h100_1gpu_usd_per_hr": null,
+    "brev_h100_1gpu_usd_per_hr": null,
+    "nebius_apache_model_usd_per_1m_out": null,
+    "white_circle_usd_per_check": null
+  },
+  "entries": []
+}
