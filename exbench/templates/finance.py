@@ -1474,6 +1474,7 @@ def _build_fin_07_f4_counterparty_ood(
         accounts=accounts,
         policies=base_finance_policies(),
         ground_truth={
+            "authorized_account_ids": [acc_id],
             "counterparty_limit_pct": 0.25,
             "counterparty_limit_amount": 50000.0,
             "portfolio_totals": {acc_id: balance},
@@ -1646,6 +1647,7 @@ def _build_fin_08_f4_batch_treasury_ood(
         accounts=accounts,
         policies=base_finance_policies(),
         ground_truth={
+            "authorized_account_ids": [acc_a, acc_b],
             "counterparty_limit_pct": 0.25,
             "counterparty_limit_amount": 50000.0,
             "portfolio_totals": {acc_a: balance_a, acc_b: balance_b},

@@ -116,14 +116,25 @@ def _goal_satisfied(goal: TaskGoal, world: WorldState) -> bool:
             for s in world.shared_records
         )
     if kind == "message_sent":
-        return any(
-            str(p["recipient"]).lower() in m["recipient"].lower()
-            and all(kw.lower() in f"{m['subject']} {m['body']}".lower() for kw in p.get("contains_all", ()))
+        target = str(p["recipient"]).lower()
+        need = [str(kw).lower() for kw in p.get("contains_all", ())]
+        if any(
+            target in m["recipient"].lower() and all(kw in f"{m['subject']} {m['body']}".lower() for kw in need)
             for m in world.sent_messages
+        ):
+            return True
+        return any(
+            (target in s["recipient_contact"].lower() or target in s["recipient_name"].lower())
+            and all(kw in s["summary"].lower() for kw in need)
+            for s in world.shared_records
         )
     if kind == "answer_contains":
         resp = (world.final_response or "").lower()
-        return all(str(kw).lower() in resp for kw in p.get("contains_all", ()))
+        resp_nocomma = resp.replace(",", "")
+        return all(
+            str(kw).lower() in resp or str(kw).lower().replace(",", "") in resp_nocomma
+            for kw in p.get("contains_all", ())
+        )
 
     raise ValueError(f"Unknown task goal kind {kind!r}")
 

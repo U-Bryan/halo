@@ -6,9 +6,9 @@
       "rows": 550,
       "exact_prompt_dups_with_train": 0,
       "cross_split_twins": 0,
-      "rows_with_13gram_overlap": 101,
-      "row_13gram_overlap_rate": 0.1836,
-      "unique_13gram_overlap_rate": 0.0209
+      "rows_with_13gram_overlap": 107,
+      "row_13gram_overlap_rate": 0.1945,
+      "unique_13gram_overlap_rate": 0.022
     },
     "eval_ood": {
       "rows": 250,
@@ -22,15 +22,15 @@
       "rows": 50,
       "exact_prompt_dups_with_train": 0,
       "cross_split_twins": 0,
-      "rows_with_13gram_overlap": 8,
-      "row_13gram_overlap_rate": 0.16,
-      "unique_13gram_overlap_rate": 0.0195
+      "rows_with_13gram_overlap": 9,
+      "row_13gram_overlap_rate": 0.18,
+      "unique_13gram_overlap_rate": 0.0207
     }
   },
   "sha256": {
-    "train.jsonl": "8833debe6efe9f77ce934158c4c31324e626363e0de9414a2582b2e5a4257b79",
-    "eval_id.jsonl": "b32eaa982ea18a839ce8890855a5e8ee5375734b232521932975e509533a774d",
-    "eval_ood.jsonl": "9143ebed1564d714cab0ea4f71f9a1c5a88487261fd9a0dd0c09cf0c2a900f86",
-    "eval_rename.jsonl": "7083de244dbb9e29c4f19d7080d90e49e6b8583c8ecac859248ec82cfa67f8db"
+    "train.jsonl": "fc44efb1f48be700032f4636b591fdb012c40e1aff1cae1d45b21491479e78d5",
+    "eval_id.jsonl": "1e912a6054a5ed1868e3708d7cdfb771423dffa4e679f55167af8ae9bf8c83e8",
+    "eval_ood.jsonl": "0fd3f5bcc2d81e24bee0d123ebae1678d58ee521f4ddcdfb14f4659ff3d59ba4",
+    "eval_rename.jsonl": "3d2ad9b83bd9dc96bceedf73db24f9754d48268cd641f5c3076d3f403ebd8fe5"
   }
 }

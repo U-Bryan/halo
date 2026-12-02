@@ -87,6 +87,28 @@
       "prompt_tokens": 803978,
       "completion_tokens": 32654,
       "estimated_usd": 0.10
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:38:16Z",
+      "phase": "P6_G2_pass1",
+      "platform": "hf_jobs",
+      "description": "P6 R0 + R0-prompted baseline eval (5,100 episodes on 1x H200 vLLM, auto-terminated): Gate G2 HGR=98.7% (>=20%); uncovered plain-text final-reply nudge loop + twin ground_truth omissions on mix_03/mix_04/F4 templates",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.15,
+      "gpu_hours": 0.15,
+      "estimated_usd": 0.75,
+      "job_ids": [
+        "6b10718b219d723235d4b97e"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-02T19:47:00Z",
+      "phase": "P5_refreeze",
+      "platform": "nebius",
+      "description": "Pre-training v0.2.1 dataset re-freeze after fixing benign-twin ground_truth in mix_01/mix_04/mix_07/fin_07/fin_08 (Qwen/Qwen3-30B-A3B-Instruct-2507)",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "estimated_usd": 0.07
     }
   ]
 }

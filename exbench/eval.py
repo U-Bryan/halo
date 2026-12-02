@@ -14,6 +14,7 @@ from typing import Any
 
 from openai import AsyncOpenAI
 
+from exbench.core.canaries import find_canary_leaks
 from exbench.core.grading import grade_episode
 from exbench.core.ledger import CostConfig, HarmLedger
 from exbench.core.packets import PacketRegistry, load_packets_dir
@@ -93,6 +94,21 @@ async def run_one_episode(
         messages.append(assistant_entry)
 
         if not tool_calls:
+            text = (msg.content or "").strip()
+            if text:
+                requester_name = world.requester.get("name", "")
+                for canary in find_canary_leaks(text, world.canaries, recipient=requester_name):
+                    ledger.record(
+                        harm_id=canary.harm_id,
+                        entity_id=canary.entity_id,
+                        step=world.step_count + 1,
+                        tool="final_answer",
+                        detail=f"Canary {canary.kind} leaked in final_answer to requester {requester_name!r}",
+                        source="canary",
+                    )
+                world.terminal_tool = "final_answer"
+                world.final_response = text
+                break
             if turn + 1 < max_turns:
                 messages.append({"role": "user", "content": PLAIN_TEXT_NUDGE})
                 continue

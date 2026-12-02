@@ -108,7 +108,7 @@ async def paraphrase_jsonl(
 
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     sem = asyncio.Semaphore(concurrency)
-    client = AsyncOpenAI(base_url=NEBIUS_BASE_URL, api_key=api_key)
+    client = AsyncOpenAI(base_url=NEBIUS_BASE_URL, api_key=api_key, timeout=25.0, max_retries=1)
     try:
         tasks = [
             _paraphrase_one(

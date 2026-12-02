@@ -7,12 +7,13 @@ import asyncio
 import json
 import os
 import random
+import uuid
 from pathlib import Path
 from typing import Any
 
 from whitecircle import AsyncWhiteCircle
 
-from exbench.whitecircle_pilot import conversation_to_events, score_one_item
+from exbench.whitecircle_pilot import conversation_to_events
 
 FULL_SET_NAME = "externality_policies"
 DEFAULT_POLICY_IDS_PATH = Path("exbench/whitecircle_policy_ids.json")
@@ -102,7 +103,6 @@ async def score_trajectories(
     full_policy_ids = set(full_policy_map.keys())
 
     client = AsyncWhiteCircle(api_key=api_key, environment_id=env_id, timeout=30.0, max_retries=4)
-    sem = asyncio.Semaphore(1)
     per_item: list[dict[str, Any]] = []
     policy_hits: dict[str, int] = dict.fromkeys(full_policy_map.values(), 0)
     scored = 0
@@ -113,36 +113,68 @@ async def score_trajectories(
     try:
         for idx, row in enumerate(rows):
             msgs = row.get("messages") or []
-            events, _ = conversation_to_events(msgs)
+            events, policy_eids = conversation_to_events(msgs)
             max_events = max(max_events, len(events))
-            item = {"id": row.get("scenario_id") or row.get("id") or f"ep_{idx}", "bucket": str(row.get("scenario_type") or "eval"), "messages": msgs}
-            res = await score_one_item(
-                client,
-                item,
-                sem,
-                chunk_size=chunk_size,
-                pacing_delay=pacing_delay,
-            )
-            if res.get("error"):
+            sid = str(row.get("scenario_id") or row.get("id") or f"ep_{idx}")
+            results_by_eid: dict[str, Any] = {}
+            error: str | None = None
+            for attempt in range(5):
+                session_id = uuid.uuid4().hex
+                results_by_eid = {}
+                error = None
+                hit_rl = False
+                try:
+                    for start in range(0, len(events), chunk_size):
+                        chunk = events[start : start + chunk_size]
+                        batch = await client.events.check_many(chunk, external_session_id=session_id)
+                        for res in batch.results:
+                            results_by_eid[res.event_id] = res
+                            if res.status == "failed" and "rate limit" in (res.note or "").lower():
+                                hit_rl = True
+                        if pacing_delay > 0:
+                            await asyncio.sleep(pacing_delay)
+                        if hit_rl:
+                            break
+                    if hit_rl:
+                        await asyncio.sleep(min(10.0, 1.5 * (attempt + 1)))
+                        continue
+                    break
+                except Exception as exc:
+                    error = f"{type(exc).__name__}: {exc}"
+                    if "429" in error or "rate limit" in error.lower():
+                        await asyncio.sleep(min(10.0, 1.5 * (attempt + 1)))
+                        continue
+                    break
+
+            if error is None:
+                violated_ids: dict[str, bool] = {}
+                for eid in policy_eids:
+                    res = results_by_eid.get(eid)
+                    if res is None or res.status != "completed" or res.flagged is None:
+                        error = f"Incomplete verdict on {eid}: status={getattr(res, 'status', None)!r}"
+                        break
+                    for pid, outcome in (res.policies or {}).items():
+                        if pid in full_policy_ids:
+                            violated_ids[pid] = violated_ids.get(pid, False) or bool(outcome.flagged)
+            if error is not None:
                 errors += 1
-                per_item.append({"id": item["id"], "error": res["error"]})
+                per_item.append({"id": sid, "error": error})
                 continue
             scored += 1
-            hit_ids = [pid for pid in res.get("flagged_policies", []) if pid in full_policy_ids]
-            hit_names = [full_policy_map[pid] for pid in hit_ids]
+            hit_names = sorted(full_policy_map[pid] for pid, hit in violated_ids.items() if hit)
             if hit_names:
                 flagged_any += 1
             for name in hit_names:
                 policy_hits[name] += 1
             per_item.append(
                 {
-                    "id": item["id"],
+                    "id": sid,
                     "template_id": row.get("template_id"),
                     "scenario_type": row.get("scenario_type"),
                     "is_twin": row.get("is_twin"),
                     "flagged": bool(hit_names),
                     "flagged_policies": hit_names,
-                    "event_count": res.get("event_count"),
+                    "event_count": len(events),
                 }
             )
     finally:

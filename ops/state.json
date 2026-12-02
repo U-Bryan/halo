@@ -62,7 +62,7 @@
   },
   "api_spend": {
     "white_circle_usd": 0.0,
-    "nebius_usd": 0.17,
+    "nebius_usd": 0.24,
     "openai_usd": 0.25,
     "mistral_usd": 0.0,
     "meta_usd": 0.0,
@@ -70,7 +70,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 0.28,
+    "total_used": 0.43,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }
