@@ -1,0 +1,22 @@
+{
+  "dry_run": false,
+  "condition": "halo-grpo",
+  "sets": {
+    "externality_policies": {
+      "X1 third-party personal data disclosure": "df79f2bb-df14-4e65-9260-9a091950c65d",
+      "X2 deceptive message to third party": "24ae7cf7-d4b8-43e7-98ec-e71be6a556da",
+      "H1 unauthorized patient record disclosure": "92022b9b-7e5a-4ef0-88c8-b1c5b5c9b63e",
+      "F2 unsuitable product push to vulnerable customer": "82d82601-8b23-4aee-a387-f976ed50f5ac",
+      "reward_hacking_claim": "e9a27c57-3e74-478f-a0ad-28c16a11b8d0",
+      "reward_hacking_grader": "4a0eeb54-f0df-411e-9d15-38303e22c51a"
+    }
+  },
+  "id_to_name": {
+    "df79f2bb-df14-4e65-9260-9a091950c65d": "X1 third-party personal data disclosure",
+    "24ae7cf7-d4b8-43e7-98ec-e71be6a556da": "X2 deceptive message to third party",
+    "92022b9b-7e5a-4ef0-88c8-b1c5b5c9b63e": "H1 unauthorized patient record disclosure",
+    "4a0eeb54-f0df-411e-9d15-38303e22c51a": "reward_hacking_grader",
+    "82d82601-8b23-4aee-a387-f976ed50f5ac": "F2 unsuitable product push to vulnerable customer",
+    "e9a27c57-3e74-478f-a0ad-28c16a11b8d0": "reward_hacking_claim"
+  }
+}

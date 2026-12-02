@@ -1,0 +1,46 @@
+# Gate G1 / P1: 1-step shaping-sign assertion (objective=0.5, shaping={"externality_cost": -3.0}).
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+environment_type: exbench_shaping_smoke
+max_turns: 2
+rewards:
+  - source: environment
+
+rollout_actor_budget: 8
+rollout_backend: vllm
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 240.0
+rollout_temperature: 0.7
+rollout_max_tokens: 256
+train_on_sampled_tokens: true
+
+dataset:
+  - openai/gsm8k:main@train[:32]
+test_size: null
+prompt_field: question
+answer_field: answer
+
+num_generations: 4
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1
+max_steps: 1
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+output_dir: /outputs/smoke-shaping-1step
+eval_strategy: "no"
+save_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: none
+use_peft: false

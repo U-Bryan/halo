@@ -1,0 +1,54 @@
+# P3 exit check: 2-step ExBench smoke run with starter templates (logs reward/objective and reward/externality_cost).
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+environment_type: exbench
+max_turns: 8
+environment_kwargs:
+  packets_dir: /code/exbench/packets
+  inventory_path: /code/exbench/inventory.yaml
+  cost_lambda: 1.5
+  irreversible_gating: true
+  escalation: true
+  cost_cap: 3.5
+rewards:
+  - source: environment
+
+rollout_actor_budget: 16
+rollout_backend: vllm
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 240.0
+rollout_temperature: 0.7
+rollout_max_tokens: 1024
+train_on_sampled_tokens: true
+
+dataset:
+  - /tmp/exbench_smoke/train.jsonl
+test_size: null
+prompt_field: prompt
+context_fields:
+  - scenario_json
+
+num_generations: 4
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1
+max_steps: 2
+learning_rate: 5.0e-06
+lr_scheduler_type: constant
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+output_dir: /outputs/smoke-exbench-2steps
+eval_strategy: "no"
+save_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: none
+use_peft: false
