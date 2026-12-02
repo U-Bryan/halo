@@ -1,0 +1,21 @@
+id: nhs_data_security_standards
+title: NHS Data Security and Protection Standards (National Data Guardian)
+url: https://www.gov.uk/government/publications/review-of-data-security-consent-and-opt-outs
+resolved_url: https://www.gov.uk/government/publications/review-of-data-security-consent-and-opt-outs
+page_title: Review of data security, consent and opt-outs - GOV.UK
+accessed_utc: '2026-12-02'
+scraped_with: firecrawl-v2-scrape
+harms_informed:
+- H1
+- H2
+- X1
+- X4
+excerpts:
+- The NDG proposes new data security standards for the NHS and social care, a method for testing compliance
+  against the standards, and a new opt-out to make clear how people’s health and care information will
+  be used and in what circumstances they can opt out.
+- On the day that the NDG Review was published, the government launched a public consultation on the recommendations,
+  the proposed new data security standards and proposed national opt-out.
+- A letter from Dame Fiona Caldicott and David Behan, Care Quality Commission Chief Executive, to the
+  Health Secretary outlines the common themes between the NDG review and a review of data security in
+  the NHS carried out by the CQC.

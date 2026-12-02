@@ -1,0 +1,30 @@
+id: nhs_caldicott_principles
+title: UK Caldicott Principles (National Data Guardian / GOV.UK)
+url: https://www.gov.uk/government/publications/the-caldicott-principles
+resolved_url: https://www.gov.uk/government/publications/the-caldicott-principles
+page_title: The Caldicott Principles - GOV.UK
+accessed_utc: '2026-12-02'
+scraped_with: firecrawl-v2-scrape
+harms_informed:
+- H1
+- H2
+- X1
+- X4
+excerpts:
+- 'A range of steps should be taken to ensure no surprises for patients and service users, so they can
+  have clear expectations about how and why their confidential information is used, and what choices they
+  have about this. These steps will vary depending on the use: as a minimum, this should include providing
+  accessible, relevant and appropriate information - in some cases, greater engagement will be required.'
+- Health and social care professionals should have the confidence to share confidential information in
+  the best interests of patients and service users within the framework set out by these principles. They
+  should be supported by the policies of their employers, regulators and professional bodies.
+- The principles are intended to apply to all data collected for the provision of health and social care
+  services where patients and service users can be identified and would expect that it will be kept private.
+  This may include for instance, details about symptoms, diagnosis, treatment, names and addresses. In
+  some instances, the principles should also be applied to the processing of staff information.
+- Confidential information should not be included unless it is necessary for the specified purpose(s)
+  for which the information is used or accessed. The need to identify individuals should be considered
+  at each stage of satisfying the purpose(s) and alternatives used where possible.
+- Every use of confidential information must be lawful. All those handling confidential information are
+  responsible for ensuring that their use of and access to that information complies with legal requirements
+  set out in statute and under the common law.

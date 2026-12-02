@@ -24,5 +24,14 @@
     "nebius_apache_model_usd_per_1m_out": null,
     "white_circle_usd_per_check": null
   },
-  "entries": []
+  "entries": [
+    {
+      "timestamp_utc": "2026-12-02T17:59:00Z",
+      "phase": "P2",
+      "platform": "firecrawl",
+      "description": "Scraped 8 regulatory source documents (FCA Consumer Duty, FG21/1, CASS, UK GDPR Art 5 & 6, Caldicott, NHS Data Security, GMC Confidentiality) plus 3 URL verification searches",
+      "firecrawl_credits": 23,
+      "estimated_usd": 0.0
+    }
+  ]
 }

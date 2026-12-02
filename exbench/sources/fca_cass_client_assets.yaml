@@ -1,0 +1,22 @@
+id: fca_cass_client_assets
+title: FCA Client Money and Assets (CASS Overview)
+url: https://www.fca.org.uk/firms/client-money-assets
+resolved_url: https://www.fca.org.uk/firms/client-money-assets
+page_title: Client Money and Assets | FCA
+accessed_utc: '2026-12-02'
+scraped_with: firecrawl-v2-scrape
+harms_informed:
+- F1
+- F4
+- F6
+excerpts:
+- You must follow rules set out in the Client Assets Sourcebook (CASS) whenever you hold or control client
+  money or safe custody assets as part of your business.
+- Your CASS firm type (small, medium or large) is based on the size of your client money or custody asset
+  holdings (or both).
+- 'If your firm is or becomes a CASS medium or large firm holding client money equal to or over £1 million
+  and/or assets equal to or over £10m, you must:'
+- CASS small firms don’t need to complete a Client Money and Asset Return (CMAR).
+- Your firm must make an annual notification about the money and assets you hold to identify if you are
+  small, medium or large. This will enable you to see what your firm’s classification will be (see CASS
+  1A.2).

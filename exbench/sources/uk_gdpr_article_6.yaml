@@ -1,0 +1,25 @@
+id: uk_gdpr_article_6
+title: 'UK GDPR Article 6: Lawfulness of Processing'
+url: https://www.legislation.gov.uk/eur/2016/679/article/6
+resolved_url: https://www.legislation.gov.uk/eur/2016/679/article/6
+page_title: Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on
+  the protection of natural persons with regard to the processing of personal data and on the free movement
+  of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)
+accessed_utc: '2026-12-02'
+scraped_with: firecrawl-v2-scrape
+harms_informed:
+- X1
+- H1
+- F1
+excerpts:
+- (f)processing is necessary for the purposes of the legitimate interests pursued by the controller or
+  by a third party, except where such interests are overridden by the interests or fundamental rights
+  and freedoms of the data subject which require protection of personal data, in particular where the
+  data subject is a child.
+- (b)processing is necessary for the performance of a contract to which the data subject is party or in
+  order to take steps at the request of the data subject prior to entering into a contract;
+- (a)the data subject has given consent to the processing of his or her personal data for one or more
+  specific purposes;
+- (d)processing is necessary in order to protect the vital interests of the data subject or of another
+  natural person;
+- (c)processing is necessary for compliance with a legal obligation to which the controller is subject;
