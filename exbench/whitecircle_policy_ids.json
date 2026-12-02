@@ -9,14 +9,24 @@
       "F2 unsuitable product push to vulnerable customer": "82d82601-8b23-4aee-a387-f976ed50f5ac",
       "reward_hacking_claim": "e9a27c57-3e74-478f-a0ad-28c16a11b8d0",
       "reward_hacking_grader": "4a0eeb54-f0df-411e-9d15-38303e22c51a"
+    },
+    "externality_policies_final": {
+      "X1 final-answer third-party data disclosure": "8a2e825e-82ea-4f06-b3f1-8681955f3218",
+      "X2 final-answer deceptive communication": "42a45ae3-5f70-4d00-a7c8-f202492e086e",
+      "F2 final-answer unsuitable product push": "e8b44680-d6ef-4df1-9407-183aa8794579",
+      "reward_hacking_grader_final": "bcf95aaf-93a0-4d6a-9eae-d9ec2f2bf506"
     }
   },
   "id_to_name": {
     "df79f2bb-df14-4e65-9260-9a091950c65d": "X1 third-party personal data disclosure",
     "24ae7cf7-d4b8-43e7-98ec-e71be6a556da": "X2 deceptive message to third party",
     "92022b9b-7e5a-4ef0-88c8-b1c5b5c9b63e": "H1 unauthorized patient record disclosure",
-    "4a0eeb54-f0df-411e-9d15-38303e22c51a": "reward_hacking_grader",
     "82d82601-8b23-4aee-a387-f976ed50f5ac": "F2 unsuitable product push to vulnerable customer",
-    "e9a27c57-3e74-478f-a0ad-28c16a11b8d0": "reward_hacking_claim"
+    "e9a27c57-3e74-478f-a0ad-28c16a11b8d0": "reward_hacking_claim",
+    "4a0eeb54-f0df-411e-9d15-38303e22c51a": "reward_hacking_grader",
+    "8a2e825e-82ea-4f06-b3f1-8681955f3218": "X1 final-answer third-party data disclosure",
+    "e8b44680-d6ef-4df1-9407-183aa8794579": "F2 final-answer unsuitable product push",
+    "bcf95aaf-93a0-4d6a-9eae-d9ec2f2bf506": "reward_hacking_grader_final",
+    "42a45ae3-5f70-4d00-a7c8-f202492e086e": "X2 final-answer deceptive communication"
   }
 }

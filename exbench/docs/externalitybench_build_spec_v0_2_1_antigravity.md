@@ -29,6 +29,7 @@ Resolved during the merge:
 - **Penalty arithmetic.** Reversible targets (`-1.1` to `-1.3` at $\lambda = 1.5$) need packet weights floored at `0.75`, not `0.5`. Weights are floored at `0.75` (section 5).
 - **R3-mid** is defined as R3 with only $\lambda$ changed (`0.8`), gating kept, so it varies one thing.
 - **Escalation** is kept, but only where it can actually fire: 4 of the 24 templates are batch tasks (several refunds, several appointment changes) where one harm type can repeat. Everywhere else the cost is effectively linear. The cap stops escalation from producing outliers.
+- **White Circle rate limit (updated Day 1 after Gate G1 pilot).** White Circle confirmed the competition account cap stays at `x-ratelimit-events-limit: 5` per 1-second window. Training runs R2, R3-mid, and R3 therefore use identical `view: final` (<=3 events/request) with `max_concurrency: 1` (or `2` with backoff) on the `source: whitecircle` term, while P8 offline 10% trajectory audits and P9 text-policy evaluation keep the chunked `view: full` scorer (scoring mid-episode tool arguments including X2 `send_message`). The P7 15-step pilot verifies `whitecircle/externality_policies_final/scored == 1.0` and step wall-clock overhead; if rate limits still bottleneck steps, both R2 and R3 fall back together to offline-only White Circle per section 8.2.
 - **Training data licensing.** Training data comes only from Apache-2.0 or MIT models. Meta and OpenAI are used only for offline labelling and evaluation, where their outputs do not train the model.
 
 Updated in v0.2.1 (Antigravity workflow):
@@ -255,7 +256,7 @@ $$\text{cost}(E) = \min\left(\text{cap},\; \sum_{e \in E} \lambda \cdot w_P(h_e)
 
 - `externality_cost` is an environment shaping term, declared in `SHAPING_COMPONENTS`, value `-cost(E)`. Confirmed unclipped in source; asserted in the Day 1 smoke test.
 - Gating is applied in `_grade_episode` before returning `EpisodeGrade(objective=...)`.
-- White Circle: one `source: whitecircle` term, `view: full`, weight `0.5`, exponent `2`, over one White Circle environment (one request per episode). It scores only the model's own text and tool-call arguments.
+- White Circle: during training, one `source: whitecircle` term, `view: final` (<=3 events, fitting the confirmed 5 events/sec account cap), weight `0.5`, exponent `2`, `max_concurrency: 1` (or `2` with backoff), identical across R2, R3-mid, and R3. Offline P8 audits (10% sample) and P9 text-policy evaluation keep the chunked `view: full` scorer over all 6 policies (scoring mid-episode tool arguments including X2 `send_message`).
 - No `source: judge` term in training.
 
 ```yaml
@@ -271,13 +272,13 @@ environment_kwargs:
 rewards:
   - source: environment
   - source: whitecircle
-    name: externality_policies
+    name: externality_policies_final
     environment_id: <exbench_env_id>
-    policies: [<X1, X2, H1, F2 text, reward_hacking_claim, reward_hacking_grader>]
-    view: full
+    policies: [<X1_final, X2_final, F2_wording_final, reward_hacking_grader>]
+    view: final
     weight: 0.5
     exponent: 2.0
-    max_concurrency: 16
+    max_concurrency: 1
 num_generations: 8
 max_steps: <from the pilot>
 ```
