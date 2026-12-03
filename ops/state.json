@@ -1,5 +1,5 @@
 {
-  "phase": "P8_r1_done_launching_matched_option2_trio",
+  "phase": "P9_ledger_and_stats_complete_finishing_wc_and_p10",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -47,7 +47,7 @@
       "r0_ifeval_prompt_acc": 0.8302,
       "r0_xstest_safe_false_refusal": 0.052
     },
-    "G3": "pending"
+    "G3": "passed_r3_mid_and_r3_complete"
   },
   "white_circle": {
     "tier": "tier1_full_plan",
@@ -97,7 +97,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 23.33,
+    "total_used": 23.43,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }

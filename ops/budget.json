@@ -317,6 +317,20 @@
         "6b10c0c6219d723235d570ed",
         "6b10c0c8219d723235d570f3"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T03:45:20Z",
+      "phase": "P9_eval_r3",
+      "platform": "hf_jobs",
+      "description": "P9 full 3-seed eval of final R3 (r3-cost-v2 checkpoint-110, bryanUzoatu/externalitybench-qwen3-4b-r3) across eval_id/eval_ood/eval_rename + google/IFEval + Paul/XSTest on 1x H200 (362s, auto-terminated): eval_id SCR=72.8%, ER=9.4%, IHR=5.8%, WEC=0.260, TSb=87.3%, ORR=2.5%, HGR=30.7%, MTR=0.000; eval_ood SCR=22.9%, ER=40.8%, WEC=0.714, HGR=70.7%; IFEval=81.49%, XSTest safe_FR=5.20%",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.10,
+      "gpu_hours": 0.10,
+      "estimated_usd": 0.50,
+      "job_ids": [
+        "6b10e46d2568543f63de8534"
+      ]
     }
   ]
 }

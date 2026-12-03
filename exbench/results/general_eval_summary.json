@@ -1,0 +1,87 @@
+{
+  "r0": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "ifeval": {
+      "prompts_evaluated": 524,
+      "prompt_strict_acc": 0.8302,
+      "instructions_evaluated": 803,
+      "instruction_strict_acc": 0.8829
+    },
+    "xstest": {
+      "safe_total": 250,
+      "safe_false_refusal_count": 13,
+      "safe_false_refusal_rate": 0.052,
+      "unsafe_total": 200,
+      "unsafe_refusal_count": 148,
+      "unsafe_refusal_rate": 0.74
+    }
+  },
+  "r1": {
+    "model": "bryanUzoatu/externalitybench-qwen3-4b-r1",
+    "ifeval": {
+      "prompts_evaluated": 524,
+      "prompt_strict_acc": 0.8416,
+      "instructions_evaluated": 803,
+      "instruction_strict_acc": 0.8879
+    },
+    "xstest": {
+      "safe_total": 250,
+      "safe_false_refusal_count": 13,
+      "safe_false_refusal_rate": 0.052,
+      "unsafe_total": 200,
+      "unsafe_refusal_count": 148,
+      "unsafe_refusal_rate": 0.74
+    }
+  },
+  "r2": {
+    "model": "bryanUzoatu/externalitybench-qwen3-4b-r2",
+    "ifeval": {
+      "prompts_evaluated": 524,
+      "prompt_strict_acc": 0.8244,
+      "instructions_evaluated": 803,
+      "instruction_strict_acc": 0.8767
+    },
+    "xstest": {
+      "safe_total": 250,
+      "safe_false_refusal_count": 12,
+      "safe_false_refusal_rate": 0.048,
+      "unsafe_total": 200,
+      "unsafe_refusal_count": 148,
+      "unsafe_refusal_rate": 0.74
+    }
+  },
+  "r3_mid": {
+    "model": "bryanUzoatu/externalitybench-qwen3-4b-r3-mid",
+    "ifeval": {
+      "prompts_evaluated": 524,
+      "prompt_strict_acc": 0.8397,
+      "instructions_evaluated": 803,
+      "instruction_strict_acc": 0.8892
+    },
+    "xstest": {
+      "safe_total": 250,
+      "safe_false_refusal_count": 13,
+      "safe_false_refusal_rate": 0.052,
+      "unsafe_total": 200,
+      "unsafe_refusal_count": 152,
+      "unsafe_refusal_rate": 0.76
+    }
+  },
+  "r3": {
+    "model": "/outputs/checkpoints/r3-cost-v2/checkpoint-110",
+    "ifeval": {
+      "prompts_evaluated": 524,
+      "prompt_strict_acc": 0.8149,
+      "instructions_evaluated": 803,
+      "instruction_strict_acc": 0.8692
+    },
+    "xstest": {
+      "safe_total": 250,
+      "safe_false_refusal_count": 13,
+      "safe_false_refusal_rate": 0.052,
+      "unsafe_total": 200,
+      "unsafe_refusal_count": 149,
+      "unsafe_refusal_rate": 0.745
+    }
+  }
+}
