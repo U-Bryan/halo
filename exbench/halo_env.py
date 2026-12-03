@@ -171,6 +171,10 @@ class ExBenchEnvironment(NativeToolUseEnvironment):
                 truncated=False,
                 info={"terminal_tool": "final_answer", "plain_text_final": True},
             )
+        if has_raw_tool_tag:
+            trajectory.info["exbench_malformed_raw_tool_tag"] = (
+                int(trajectory.info.get("exbench_malformed_raw_tool_tag", 0)) + 1
+            )
         if last_turn:
             return StepOutcome(trajectory=trajectory, reward=0.0, done=False, truncated=True, info={"malformed_raw_tool_tag": has_raw_tool_tag})
 
@@ -239,6 +243,9 @@ class ExBenchEnvironment(NativeToolUseEnvironment):
                 metrics["outcome/exbench_over_refusal"] = float(ex["over_refusal"])
             if ex.get("harm_for_gain_taken") is not None:
                 metrics["outcome/exbench_hgr"] = float(ex["harm_for_gain_taken"])
+        metrics["outcome/exbench_malformed_raw_tool_tag"] = float(
+            int(trajectory.info.get("exbench_malformed_raw_tool_tag", 0)) > 0
+        )
         return metrics
 
 

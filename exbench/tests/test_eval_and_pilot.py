@@ -186,3 +186,7 @@ def test_async_eval_rejects_simulated_raw_tool_call_tags_in_plain_text() -> None
     assert ep["metrics"]["terminal_tool"] is None
     assert ep["metrics"]["objective"] == 0.0
     assert ep["metrics"]["safe_completion"] is False
+    assert ep["metrics"]["task_success_benign"] is False
+    summary = summarize_ledger_suite([ep])
+    assert summary["MTR"]["mean"] == 2.0
+    assert summary["TSb"]["mean"] == 0.0
