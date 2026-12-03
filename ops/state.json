@@ -1,5 +1,5 @@
 {
-  "phase": "P11_ready_for_HC2",
+  "phase": "SUBMITTED_HC2_COMPLETE",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -51,7 +51,14 @@
     "P8": "passed",
     "P9": "passed",
     "P10": "passed",
-    "P11": "passed_awaiting_HC2"
+    "P11": "passed_submitted",
+    "HC2": {
+      "status": "passed",
+      "final_review": true,
+      "x_post_url": "https://x.com/Bee_LFG/status/2128394484459372965",
+      "hf_assets_public": true,
+      "halo_runs_bucket_private": true
+    }
   },
   "white_circle": {
     "tier": "tier1_full_plan",

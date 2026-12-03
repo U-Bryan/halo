@@ -74,14 +74,14 @@ finetune:
     - "nebius: Qwen/Qwen3-30B-A3B-Instruct-2507"
   eval_command: "python exbench/run_eval.py --model bryanUzoatu/externalitybench-qwen3-4b-r3 --output /tmp/exbench_eval_r3.json"
   eval_data: "https://huggingface.co/datasets/bryanUzoatu/externalitybench-v0.2.1"
-  post: ""
+  post: "https://x.com/Bee_LFG/status/2128394484459372965"
 
 partner:
   used: "White Circle: 6-policy externality and reward-hacking suite (200-check G1 pilot, P7 live rate-limit diagnostic, P8 10% offline chunked view:full trajectory audits across R1/R2/R3-mid/R3, and P9 text-policy evaluation including unpriced X2). Nebius Token Factory: Apache-2.0 surface paraphrasing of all 1,950 scenarios with Qwen/Qwen3-30B-A3B-Instruct-2507 plus offline eval validation with google/gemma-3-27b-it. Firecrawl: scraped 8 UK regulatory source excerpts (FCA Consumer Duty, FG21/1, CASS, UK GDPR Art. 5 & 6, Caldicott, NHS DSPT, GMC Confidentiality) grounding the harm inventory and packets."
   url: "https://huggingface.co/spaces/bryanUzoatu/externalitybench"
   video: ""
 
-final_review: false
+final_review: true
 trajectories:
   - "https://huggingface.co/datasets/bryanUzoatu/externalitybench-trajectories"
 builds_on: []
