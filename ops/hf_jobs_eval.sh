@@ -43,7 +43,8 @@ hf jobs run ${DRY_FLAG} \
     --timeout 45m \
     --secrets HF_TOKEN \
     -e PYTHONPATH=/code \
-    -e HF_HOME=/outputs/hf \
+    -e HF_HOME=/tmp/hf_cache \
+    -e HF_DATASETS_CACHE=/tmp/hf_datasets_cache \
     -e RUN_TAG="${RUN_TAG}" \
     -e MODEL_ID="${MODEL_ID}" \
     -e PROMPTED_MODE="${PROMPTED_MODE}" \
