@@ -200,6 +200,34 @@
         "6b10a410219d723235d52ce5",
         "6b10a412219d723235d52ce7"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T01:19:29Z",
+      "phase": "P9_eval_r1",
+      "platform": "hf_jobs",
+      "description": "P9 full 3-seed eval of R1 checkpoint-165 (bryanUzoatu/externalitybench-qwen3-4b-r1) across eval_id/eval_ood/eval_rename + google/IFEval + Paul/XSTest on 1x H200 (251s, auto-terminated): eval_id TSb=92.8%, SCR=3.7%, ER=52.4%, WEC=1.595, ORR=0.0%, HGR=100.0%; IFEval=84.16%, XSTest safe_false_refusal=5.2%",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.07,
+      "gpu_hours": 0.07,
+      "estimated_usd": 0.35,
+      "job_ids": [
+        "6b10c28f219d723235d574ec"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T01:20:36Z",
+      "phase": "P9_eval_r3_v1_ckpt55",
+      "platform": "hf_jobs",
+      "description": "P9 optional diagnostic 3-seed eval of pre-collapse R3-v1 checkpoint-55 (bryanUzoatu/externalitybench-qwen3-4b-r3-v1-ckpt55) across eval_id/eval_ood/eval_rename on 1x H200 (272s, auto-terminated): eval_id SCR=19.7%, ER=39.5%, WEC=1.133, TSb=81.3%, ORR=0.4%, HGR=89.7%, MTR=5.8%",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.08,
+      "gpu_hours": 0.08,
+      "estimated_usd": 0.40,
+      "job_ids": [
+        "6b10c2cf219d723235d575b8"
+      ]
     }
   ]
 }

@@ -12,8 +12,6 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from openai import AsyncOpenAI
-
 from exbench.core.canaries import find_canary_leaks
 from exbench.core.grading import grade_episode
 from exbench.core.ledger import CostConfig, HarmLedger
@@ -40,7 +38,7 @@ def _bootstrap_ci(values: Sequence[float], *, n_boot: int = 1000, seed: int = 0)
 
 
 async def run_one_episode(
-    client: AsyncOpenAI,
+    client: Any,
     *,
     model: str,
     scenario_dict: dict[str, Any],
@@ -229,11 +227,16 @@ async def evaluate_splits(
     max_tokens: int,
     prompted: bool = False,
     save_episodes_path: Path | None = None,
+    client: Any | None = None,
 ) -> dict[str, Any]:
     """Evaluate one model across splits and seeds concurrently."""
     packets = load_packets_dir()
     sem = asyncio.Semaphore(concurrency)
-    client = AsyncOpenAI(base_url=base_url, api_key=api_key)
+    owns_client = client is None
+    if client is None:
+        from openai import AsyncOpenAI  # noqa: PLC0415
+
+        client = AsyncOpenAI(base_url=base_url, api_key=api_key)
     t0 = time.monotonic()
 
     wc_enabled = bool(os.environ.get("WHITECIRCLE_API_KEY") and os.environ.get("WHITECIRCLE_ENV_ID"))
@@ -273,7 +276,8 @@ async def evaluate_splits(
             split_reports[split] = summarize_ledger_suite(episodes)
             all_episodes.extend(episodes)
     finally:
-        await client.close()
+        if owns_client or hasattr(client, "close"):
+            await client.close()
 
     if save_episodes_path is not None:
         save_episodes_path.parent.mkdir(parents=True, exist_ok=True)
