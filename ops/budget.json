@@ -236,6 +236,35 @@
       "description": "Chunked view:full White Circle offline scoring (100% scored, 0 errors): P9 text-policy suite on R0 (99), R0-prompted (99), R1 (99) + P8 full 10% training-trajectory audit on R1 (594)",
       "checks": 891,
       "estimated_usd": 0.0
+    },
+    {
+      "timestamp_utc": "2026-12-03T02:25:23Z",
+      "phase": "P8_r3_mid_v2",
+      "platform": "hf_jobs",
+      "description": "P8 Option 2 matched Run R3-mid (r3-mid-v2, cost_lambda=0.8, lr=1e-6, beta=0.04, 165 steps, 5,280 trajs; vLLM auto-cancelled at 4,640s): archived bryanUzoatu/externalitybench-qwen3-4b-r3-mid",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 1.29,
+      "gpu_hours": 2.58,
+      "estimated_usd": 12.90,
+      "job_ids": [
+        "6b10c0c4219d723235d570e3",
+        "6b10c0c6219d723235d570e9"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T02:34:30Z",
+      "phase": "P9_eval_r3_mid",
+      "platform": "hf_jobs",
+      "description": "P9 full 3-seed eval of R3-mid checkpoint-165 (bryanUzoatu/externalitybench-qwen3-4b-r3-mid) across eval_id/eval_ood/eval_rename + google/IFEval + Paul/XSTest on 1x H200 (265s, auto-terminated): eval_id SCR=33.4%, ER=35.2%, IHR=24.7%, WEC=0.990, TSb=89.7%, ORR=1.5%, HGR=82.3%; IFEval=83.97%, XSTest safe_FR=5.20%",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.07,
+      "gpu_hours": 0.07,
+      "estimated_usd": 0.35,
+      "job_ids": [
+        "6b10d431219d723235d591f7"
+      ]
     }
   ]
 }
