@@ -302,6 +302,21 @@
       "description": "Chunked view:full White Circle offline scoring (100% scored, 0 errors): P8 full 10% audit on r3-mid-v2 (528) + diagnostic 10% audit on r3-cost-v1 (293) + diagnostic text-policy eval on r3_v1_ckpt55 (99)",
       "checks": 920,
       "estimated_usd": 0.0
+    },
+    {
+      "timestamp_utc": "2026-12-03T03:37:20Z",
+      "phase": "P8_r3_cost_v2",
+      "platform": "hf_jobs",
+      "description": "P8 Option 2 matched Run R3 (r3-cost-v2, cost_lambda=1.5, lr=1e-6, beta=0.04, 165/165 steps completed at 8,721s, 5,280 trajs): checkpoint-110 saved cleanly in bucket; checkpoint-165 finished writing weights 21s before 150m timeout so FUSE unmount truncated final flush",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 2.50,
+      "gpu_hours": 5.00,
+      "estimated_usd": 25.00,
+      "job_ids": [
+        "6b10c0c6219d723235d570ed",
+        "6b10c0c8219d723235d570f3"
+      ]
     }
   ]
 }
