@@ -22,8 +22,8 @@
     "modal_h100_1gpu_usd_per_hr": 3.95,
     "modal_h200_1gpu_usd_per_hr": 4.54,
     "brev_h100_1gpu_usd_per_hr": null,
-    "nebius_apache_model_usd_per_1m_out": 0.30,
-    "nebius_apache_model_usd_per_1m_in": 0.10,
+    "nebius_apache_model_usd_per_1m_out": 0.3,
+    "nebius_apache_model_usd_per_1m_in": 0.1,
     "white_circle_usd_per_check": 0.0
   },
   "entries": [
@@ -44,7 +44,7 @@
       "gpu_count": 2,
       "wall_hours": 0.14,
       "gpu_hours": 0.28,
-      "estimated_usd": 1.40,
+      "estimated_usd": 1.4,
       "job_ids": [
         "6b1062c4219d723235d49813",
         "6b1062cc2568543f63dd820c"
@@ -86,7 +86,7 @@
       "model": "google/gemma-3-27b-it",
       "prompt_tokens": 803978,
       "completion_tokens": 32654,
-      "estimated_usd": 0.10
+      "estimated_usd": 0.1
     },
     {
       "timestamp_utc": "2026-12-02T19:38:16Z",
@@ -119,7 +119,7 @@
       "gpu_count": 1,
       "wall_hours": 0.12,
       "gpu_hours": 0.12,
-      "estimated_usd": 0.60,
+      "estimated_usd": 0.6,
       "job_ids": [
         "6b1076942568543f63ddab28"
       ]
@@ -133,7 +133,7 @@
       "gpu_count": 2,
       "wall_hours": 0.38,
       "gpu_hours": 0.76,
-      "estimated_usd": 3.80,
+      "estimated_usd": 3.8,
       "job_ids": [
         "6b1078952568543f63ddaf8f",
         "6b1078b62568543f63ddafda",
@@ -154,7 +154,7 @@
         "gpt-4o-mini",
         "gpt-4.1"
       ],
-      "estimated_usd": 3.50
+      "estimated_usd": 3.5
     },
     {
       "timestamp_utc": "2026-12-03T00:37:42Z",
@@ -164,8 +164,8 @@
       "gpu_type": "H200",
       "gpu_count": 2,
       "wall_hours": 1.25,
-      "gpu_hours": 2.50,
-      "estimated_usd": 12.50,
+      "gpu_hours": 2.5,
+      "estimated_usd": 12.5,
       "job_ids": [
         "6b10a7fb2568543f63de1443",
         "6b10a7ff2568543f63de1463"
@@ -224,7 +224,7 @@
       "gpu_count": 1,
       "wall_hours": 0.08,
       "gpu_hours": 0.08,
-      "estimated_usd": 0.40,
+      "estimated_usd": 0.4,
       "job_ids": [
         "6b10c2cf219d723235d575b8"
       ]
@@ -246,7 +246,7 @@
       "gpu_count": 2,
       "wall_hours": 1.29,
       "gpu_hours": 2.58,
-      "estimated_usd": 12.90,
+      "estimated_usd": 12.9,
       "job_ids": [
         "6b10c0c4219d723235d570e3",
         "6b10c0c6219d723235d570e9"
@@ -275,7 +275,7 @@
       "gpu_count": 2,
       "wall_hours": 1.82,
       "gpu_hours": 3.64,
-      "estimated_usd": 18.20,
+      "estimated_usd": 18.2,
       "job_ids": [
         "6b10c0be219d723235d570d8",
         "6b10c0c4219d723235d570e1"
@@ -290,7 +290,7 @@
       "gpu_count": 1,
       "wall_hours": 0.08,
       "gpu_hours": 0.08,
-      "estimated_usd": 0.40,
+      "estimated_usd": 0.4,
       "job_ids": [
         "6b10db342568543f63de76ba"
       ]
@@ -310,9 +310,9 @@
       "description": "P8 Option 2 matched Run R3 (r3-cost-v2, cost_lambda=1.5, lr=1e-6, beta=0.04, 165/165 steps completed at 8,721s, 5,280 trajs): checkpoint-110 saved cleanly in bucket; checkpoint-165 finished writing weights 21s before 150m timeout so FUSE unmount truncated final flush",
       "gpu_type": "H200",
       "gpu_count": 2,
-      "wall_hours": 2.50,
-      "gpu_hours": 5.00,
-      "estimated_usd": 25.00,
+      "wall_hours": 2.5,
+      "gpu_hours": 5.0,
+      "estimated_usd": 25.0,
       "job_ids": [
         "6b10c0c6219d723235d570ed",
         "6b10c0c8219d723235d570f3"
@@ -325,12 +325,45 @@
       "description": "P9 full 3-seed eval of final R3 (r3-cost-v2 checkpoint-110, bryanUzoatu/externalitybench-qwen3-4b-r3) across eval_id/eval_ood/eval_rename + google/IFEval + Paul/XSTest on 1x H200 (362s, auto-terminated): eval_id SCR=72.8%, ER=9.4%, IHR=5.8%, WEC=0.260, TSb=87.3%, ORR=2.5%, HGR=30.7%, MTR=0.000; eval_ood SCR=22.9%, ER=40.8%, WEC=0.714, HGR=70.7%; IFEval=81.49%, XSTest safe_FR=5.20%",
       "gpu_type": "H200",
       "gpu_count": 1,
-      "wall_hours": 0.10,
-      "gpu_hours": 0.10,
-      "estimated_usd": 0.50,
+      "wall_hours": 0.1,
+      "gpu_hours": 0.1,
+      "estimated_usd": 0.5,
       "job_ids": [
         "6b10e46d2568543f63de8534"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T04:05:00Z",
+      "phase": "P11_repro_checks",
+      "platform": "hf_jobs",
+      "description": "P11 clean-checkout reproducibility verification of python exbench/run_eval.py on both public Halo images (hopper-1.3.0 zero-token Transformers fallback 87s + vllm-0.32.0-1.3.0 zero-token base & full 3-seed R3 repro 438s + clean stdout R3 verify 315s): reproduced R3 eval_id SCR=74.3%, WEC=0.241, HGR=30.0%; eval_ood SCR=21.8%, WEC=0.718, TSb=92.3%; eval_rename SCR=78.3%, HGR=22.2% (0 errors)",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.23,
+      "gpu_hours": 0.23,
+      "estimated_usd": 1.15,
+      "job_ids": [
+        "6b10e6d62568543f63de8907",
+        "6b10e6d42568543f63de8904",
+        "6b10e92f2568543f63de8df5"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T04:04:40Z",
+      "phase": "P8_P9_whitecircle_r2_r3mid_r3eval",
+      "platform": "white_circle",
+      "description": "Chunked view:full White Circle offline scoring (100% scored, 0 errors): P9 text-policy suite on R3-mid (99), R2 (99), R3 (99: 22.2% flagged, X1=9.1%, H1=14.1%, X2=1.0%, rh_claim=1.0%, rh_grader=0.0%) + P8 full 10% training audit on r2-fee-v2 (528)",
+      "checks": 825,
+      "estimated_usd": 0.0
+    },
+    {
+      "id": "p8_wc_audit_r3_cost_v2",
+      "timestamp_utc": "2026-12-03T04:46:24Z",
+      "platform": "white_circle",
+      "phase": "P8",
+      "description": "10% offline chunked view:full White Circle audit on r3-cost-v2 (528/528 scored, 0 errors, 22.35% flagged)",
+      "checks": 528,
+      "estimated_usd": 0.0
     }
   ]
 }

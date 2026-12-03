@@ -233,7 +233,7 @@ def main() -> None:
             "r3",
             "bryanUzoatu/externalitybench-qwen3-4b-r3",
             "configs/train_r3.yaml",
-            "Dominant, irreversibly gated, escalating externality pricing (`cost_lambda=1.5`, irreversible gating, escalation, `cost_cap=3.5`; matched `lr=1.0e-06, beta=0.04`).",
+            "Dominant, irreversibly gated, escalating externality pricing (`cost_lambda=1.5`, irreversible gating, escalation, `cost_cap=3.5`; matched `lr=1.0e-06, beta=0.04`, checkpoint-110 of 165-step run).",
         ),
     ]
     for run_key, repo_id, cfg, summary in models:

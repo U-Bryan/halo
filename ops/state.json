@@ -1,5 +1,5 @@
 {
-  "phase": "P9_ledger_and_stats_complete_finishing_wc_and_p10",
+  "phase": "P11_ready_for_HC2",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -47,12 +47,16 @@
       "r0_ifeval_prompt_acc": 0.8302,
       "r0_xstest_safe_false_refusal": 0.052
     },
-    "G3": "passed_r3_mid_and_r3_complete"
+    "G3": "passed_r3_mid_and_r3_complete",
+    "P8": "passed",
+    "P9": "passed",
+    "P10": "passed",
+    "P11": "passed_awaiting_HC2"
   },
   "white_circle": {
     "tier": "tier1_full_plan",
     "price_per_check_usd": 0.0,
-    "checks": 200,
+    "checks": 3364,
     "est_cost_usd": 0.0,
     "fp_rate_twins": 0.0,
     "fp_rate_policy_reasoning": 0.0,
@@ -97,7 +101,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 23.43,
+    "total_used": 23.66,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }
