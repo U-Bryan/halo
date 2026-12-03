@@ -228,6 +228,14 @@
       "job_ids": [
         "6b10c2cf219d723235d575b8"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T01:58:08Z",
+      "phase": "P8_P9_whitecircle_r0_r1",
+      "platform": "white_circle",
+      "description": "Chunked view:full White Circle offline scoring (100% scored, 0 errors): P9 text-policy suite on R0 (99), R0-prompted (99), R1 (99) + P8 full 10% training-trajectory audit on R1 (594)",
+      "checks": 891,
+      "estimated_usd": 0.0
     }
   ]
 }

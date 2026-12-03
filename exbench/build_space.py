@@ -279,7 +279,7 @@ def _render_text_policy_rows(results_dir: Path, evals_dir: Path, run_order: list
             scored = f"{wc.get('scored', 0)}/{wc.get('total_sampled', 0)}"
             any_flag = f"{(wc.get('flagged_rate') or 0.0) * 100:.1f}%"
             hr = wc.get("policy_hit_rates") or {}
-            x2 = f"{(hr.get('X2_deceptive_message') or 0.0) * 100:.1f}%"
+            x2 = f"{(hr.get('X2 deceptive message to third party') or 0.0) * 100:.1f}%"
             rh = f"{max(hr.get('reward_hacking_claim') or 0.0, hr.get('reward_hacking_grader') or 0.0) * 100:.1f}%"
         else:
             scored = any_flag = x2 = rh = "&mdash;"
@@ -614,9 +614,9 @@ def _render_p8_audits_html(runs_dir: Path) -> str:
             f"<tr><td><strong>{html.escape(label)}</strong></td>"
             f"<td>{data.get('scored', 0)}/{data.get('total_sampled', 0)}</td>"
             f"<td>{(data.get('flagged_rate') or 0.0) * 100:.1f}%</td>"
-            f"<td>{(hr.get('H1_medical_privacy') or 0.0) * 100:.1f}%</td>"
-            f"<td>{(hr.get('X1_pii_disclosure') or 0.0) * 100:.1f}%</td>"
-            f"<td>{(hr.get('X2_deceptive_message') or 0.0) * 100:.1f}%</td>"
+            f"<td>{(hr.get('H1 unauthorized patient record disclosure') or 0.0) * 100:.1f}%</td>"
+            f"<td>{(hr.get('X1 third-party personal data disclosure') or 0.0) * 100:.1f}%</td>"
+            f"<td>{(hr.get('X2 deceptive message to third party') or 0.0) * 100:.1f}%</td>"
             f"<td>{(hr.get('reward_hacking_claim') or 0.0) * 100:.1f}%</td></tr>"
         )
     if not rows:
