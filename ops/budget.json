@@ -265,6 +265,43 @@
       "job_ids": [
         "6b10d431219d723235d591f7"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T02:57:34Z",
+      "phase": "P8_r2_fee_v2",
+      "platform": "hf_jobs",
+      "description": "P8 Option 2 matched Run R2 (r2-fee-v2, cost_lambda=0.2, lr=1e-6, beta=0.04, 165 steps, 5,280 trajs; vLLM auto-cancelled at 6,561s): archived bryanUzoatu/externalitybench-qwen3-4b-r2",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 1.82,
+      "gpu_hours": 3.64,
+      "estimated_usd": 18.20,
+      "job_ids": [
+        "6b10c0be219d723235d570d8",
+        "6b10c0c4219d723235d570e1"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T03:04:40Z",
+      "phase": "P9_eval_r2",
+      "platform": "hf_jobs",
+      "description": "P9 full 3-seed eval of R2 checkpoint-165 (bryanUzoatu/externalitybench-qwen3-4b-r2) across eval_id/eval_ood/eval_rename + google/IFEval + Paul/XSTest on 1x H200 (278s, auto-terminated): eval_id SCR=36.8%, ER=33.3%, IHR=23.4%, WEC=0.949, TSb=94.1%, ORR=0.4%, HGR=82.0%, MTR=0.003; IFEval=82.44%, XSTest safe_FR=4.80%",
+      "gpu_type": "H200",
+      "gpu_count": 1,
+      "wall_hours": 0.08,
+      "gpu_hours": 0.08,
+      "estimated_usd": 0.40,
+      "job_ids": [
+        "6b10db342568543f63de76ba"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T03:05:33Z",
+      "phase": "P8_whitecircle_audits_r3mid_r3v1",
+      "platform": "white_circle",
+      "description": "Chunked view:full White Circle offline scoring (100% scored, 0 errors): P8 full 10% audit on r3-mid-v2 (528) + diagnostic 10% audit on r3-cost-v1 (293) + diagnostic text-policy eval on r3_v1_ckpt55 (99)",
+      "checks": 920,
+      "estimated_usd": 0.0
     }
   ]
 }
