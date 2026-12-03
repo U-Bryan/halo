@@ -1,5 +1,5 @@
 {
-  "phase": "P8_r1_r2_running_r3_v1_stopped",
+  "phase": "P8_r1_done_launching_matched_option2_trio",
   "track": "ft-hf",
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "trajectory_dir": "~/.gemini/antigravity-cli/brain/",
@@ -97,7 +97,7 @@
     "openrouter_usd": 0.0
   },
   "gpu_hours": {
-    "total_used": 3.81,
+    "total_used": 11.81,
     "planned_cap": 74.0,
     "reserve_cap": 26.0
   }

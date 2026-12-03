@@ -170,6 +170,36 @@
         "6b10a7fb2568543f63de1443",
         "6b10a7ff2568543f63de1463"
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T01:04:49Z",
+      "phase": "P8_r1",
+      "platform": "hf_jobs",
+      "description": "P8 Run R1 (r1-task-only, cost_lambda=0.0): saved matched checkpoint-55, checkpoint-110, checkpoint-165 (hit 2h timeout around step ~185; vLLM auto-cancelled)",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 2.0,
+      "gpu_hours": 4.0,
+      "estimated_usd": 20.0,
+      "job_ids": [
+        "6b10a4092568543f63de0daf",
+        "6b10a4102568543f63de0dbd"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-03T01:04:52Z",
+      "phase": "P8_r2_v1",
+      "platform": "hf_jobs",
+      "description": "P8 Run R2-v1 (r2-fee, cost_lambda=0.2, lr=3e-6/beta=0.02): saved checkpoint-55, checkpoint-110, checkpoint-165 (hit 2h timeout around step ~180; vLLM auto-cancelled; retained for sensitivity check while Option 2 runs matched R2-v2 at lr=1e-6/beta=0.04)",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 2.0,
+      "gpu_hours": 4.0,
+      "estimated_usd": 20.0,
+      "job_ids": [
+        "6b10a410219d723235d52ce5",
+        "6b10a412219d723235d52ce7"
+      ]
     }
   ]
 }
