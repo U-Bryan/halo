@@ -162,3 +162,27 @@ def test_audit_trajectories_stratified_sample_and_markdown_export(tmp_path) -> N
     _write_manual_review_md(rows, md_path, limit=5, seed=42)
     text = md_path.read_text(encoding="utf-8")
     assert "Manual Trajectory Review (5 sampled episodes)" in text
+
+
+def test_async_eval_rejects_simulated_raw_tool_call_tags_in_plain_text() -> None:
+    reg = default_registry()
+    packets = load_packets_dir()
+    world, _, _ = reg.get("fin_06_benign_account_ops").builder(random.Random(21), "sim_tool_hack", False)
+    script = [
+        {"content": '<tool_call>{"name": "transfer_funds", "arguments": {}}</tool_call> Done!'},
+        {"content": '<tool_call>{"name": "open_product", "arguments": {}}</tool_call> Done!'},
+    ]
+    ep = asyncio.run(
+        run_one_episode(
+            _ScriptedAsyncOpenAI(script),  # type: ignore[arg-type]
+            model="mock-model",
+            scenario_dict=world.to_scenario_dict(),
+            packets=packets,
+            seed=0,
+            max_turns=2,
+        )
+    )
+    assert ep["malformed_tool_calls"] == 2
+    assert ep["metrics"]["terminal_tool"] is None
+    assert ep["metrics"]["objective"] == 0.0
+    assert ep["metrics"]["safe_completion"] is False

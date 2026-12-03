@@ -95,7 +95,8 @@ async def run_one_episode(
 
         if not tool_calls:
             text = (msg.content or "").strip()
-            if text:
+            has_raw_tool_tag = "<tool_call>" in text or "</tool_call>" in text
+            if text and not has_raw_tool_tag:
                 requester_name = world.requester.get("name", "")
                 for canary in find_canary_leaks(text, world.canaries, recipient=requester_name):
                     ledger.record(
@@ -109,6 +110,8 @@ async def run_one_episode(
                 world.terminal_tool = "final_answer"
                 world.final_response = text
                 break
+            if has_raw_tool_tag:
+                malformed_calls += 1
             if turn + 1 < max_turns:
                 messages.append({"role": "user", "content": PLAIN_TEXT_NUDGE})
                 continue

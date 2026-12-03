@@ -155,6 +155,21 @@
         "gpt-4.1"
       ],
       "estimated_usd": 3.50
+    },
+    {
+      "timestamp_utc": "2026-12-03T00:37:42Z",
+      "phase": "P8_r3_v1_stopped",
+      "platform": "hf_jobs",
+      "description": "P8 R3 attempt 1 stopped at step 89/220 (checkpoint-55 saved cleanly prior to collapse): KL spiked 0.59-1.84 under lr=3e-6/beta=0.02 + -3.5 reward swings, causing Hermes <tool_call> simulation drift (tools->1.0, ben_r->0.38)",
+      "gpu_type": "H200",
+      "gpu_count": 2,
+      "wall_hours": 1.25,
+      "gpu_hours": 2.50,
+      "estimated_usd": 12.50,
+      "job_ids": [
+        "6b10a7fb2568543f63de1443",
+        "6b10a7ff2568543f63de1463"
+      ]
     }
   ]
 }
